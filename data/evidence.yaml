@@ -1,0 +1,225 @@
+# Approved evidence library for "AcmeHR", a FICTIONAL HR SaaS company.
+# Every statement here is synthetic demo content. Nothing describes a real organization.
+#
+# Each item is customer-facing text that Security has already approved, linked to
+# its source, control reference, owner and last review date. The drafter may only
+# answer from these statements; the verification gate checks review dates.
+
+- id: E-01
+  title: SOC 2 Type II report
+  source: Trust Center - SOC 2 Type II report (period ending 2026-06-30)
+  control_refs: [CC2.3]
+  owner: Security GRC
+  last_reviewed: 2026-09-15
+  keywords: [soc 2, type ii, audit, attestation, independent auditor, report, nda]
+  statement: >-
+    AcmeHR completes an annual SOC 2 Type II audit covering the Security, Availability
+    and Confidentiality Trust Services Criteria. The current report is available to
+    customers and prospects under NDA through the AcmeHR Trust Center.
+
+- id: E-02
+  title: Encryption at rest and in transit
+  source: Cryptography Standard v3.1; SOC 2 control CC6.1
+  control_refs: [CC6.1, CC6.7]
+  owner: Platform Security
+  last_reviewed: 2026-08-02
+  keywords: [encryption, encrypted, encrypt, at rest, in transit, tls, aes, aes-256, kms, keys, public networks]
+  statement: >-
+    Customer data is encrypted at rest using AES-256 with keys managed in AWS KMS.
+    Data in transit over public networks is encrypted using TLS 1.2 or higher.
+
+- id: E-03
+  title: Authentication, SSO and MFA
+  source: Access Control Policy v4.0; SOC 2 control CC6.1
+  control_refs: [CC6.1]
+  owner: Corporate Security
+  last_reviewed: 2026-07-20
+  keywords: [sso, saml, single sign-on, mfa, multi-factor, authentication, production, employees, okta]
+  statement: >-
+    Customers can enable SAML 2.0 single sign-on for their users. Multi-factor
+    authentication is enforced for all workforce access to production systems.
+
+- id: E-04
+  title: Access reviews and offboarding
+  source: Access Control Policy v4.0; SOC 2 controls CC6.2 and CC6.3
+  control_refs: [CC6.2, CC6.3]
+  owner: Security GRC
+  last_reviewed: 2026-10-01
+  keywords: [access review, access reviews, user access, privileged, revoke, revoked, termination, offboarding, leaver, rights, quarterly]
+  statement: >-
+    Privileged and production access is reviewed quarterly by system owners. Access is
+    provisioned and removed through the HRIS-driven identity workflow, and access for
+    departing employees is revoked within one business day of termination.
+
+- id: E-05
+  title: Security awareness training
+  source: Security Training Standard v2.2; SOC 2 control CC1.4
+  control_refs: [CC1.4, CC2.2]
+  owner: Security GRC
+  last_reviewed: 2026-05-12
+  keywords: [training, awareness, security awareness, phishing, onboarding, annual, employees]
+  statement: >-
+    Employees complete security awareness training at hire and annually thereafter.
+    Phishing simulations run quarterly.
+
+- id: E-06
+  title: Background checks
+  source: People Operations Hiring Standard; SOC 2 control CC1.4
+  control_refs: [CC1.4]
+  owner: People Operations
+  last_reviewed: 2026-04-30
+  keywords: [background check, background checks, screening, employees, hiring, criminal]
+  statement: >-
+    Background checks are completed for employees before their start date, where
+    permitted by local law.
+
+- id: E-07
+  title: Incident response and customer notification
+  source: Incident Response Plan v5.0; Data Processing Addendum section 9
+  control_refs: [CC7.3, CC7.4]
+  owner: Security Operations
+  last_reviewed: 2026-09-30
+  keywords: [incident, breach, notify, notification, timeframe, hours, incident response, tabletop]
+  statement: >-
+    AcmeHR maintains an incident response plan that is tested annually through a
+    tabletop exercise. Customers are notified without undue delay, and within 72 hours,
+    of a confirmed security breach affecting their data, as set out in the Data
+    Processing Addendum.
+
+- id: E-08
+  title: Vulnerability management
+  source: Vulnerability Management Standard v2.0; SOC 2 control CC7.1
+  control_refs: [CC7.1]
+  owner: Platform Security
+  last_reviewed: 2026-08-18
+  keywords: [vulnerability, vulnerabilities, scanning, patch, patching, remediation, critical]
+  statement: >-
+    Infrastructure and application dependencies are scanned continuously for
+    vulnerabilities. Critical findings are remediated within 7 days and high findings
+    within 30 days.
+
+- id: E-09
+  title: Third-party penetration test
+  source: 2024 penetration test executive summary
+  control_refs: [CC4.1]
+  owner: Platform Security
+  last_reviewed: 2024-10-01   # deliberately stale: the gate must route this to a human
+  keywords: [penetration test, pen test, pentest, penetration, third-party test, results, ethical hacking]
+  statement: >-
+    AcmeHR engages an independent firm to perform an annual penetration test of the
+    application and infrastructure. An executive summary is available under NDA.
+
+- id: E-10
+  title: Backups and disaster recovery
+  source: Business Continuity and DR Plan v3.0; SOC 2 controls A1.2 and A1.3
+  control_refs: [A1.2, A1.3]
+  owner: Infrastructure
+  last_reviewed: 2026-06-25
+  keywords: [backup, backups, disaster recovery, dr, business continuity, recovery, restore, rpo, rto, testing]
+  statement: >-
+    Daily backups of production data are stored in a separate AWS region. Disaster recovery
+    procedures are tested at least annually, with a recovery point objective of 24 hours
+    and a recovery time objective of 8 hours.
+
+- id: E-11
+  title: Subprocessors
+  source: Trust Center - Subprocessor list; DPA section 6
+  control_refs: [C1.1]
+  owner: Privacy
+  last_reviewed: 2026-11-03
+  keywords: [subprocessor, subprocessors, sub-processors, third parties, changes, notify, list]
+  statement: >-
+    AcmeHR publishes its current subprocessor list on the Trust Center. Customers who
+    subscribe to updates are notified at least 30 days before a new subprocessor begins
+    processing their data.
+
+- id: E-12
+  title: Data retention and deletion at termination
+  source: Data Retention Standard v1.4; DPA section 11
+  control_refs: [C1.2, P4.2]
+  owner: Privacy
+  last_reviewed: 2026-07-08
+  keywords: [retention, deletion, delete, deleted, termination, contract ends, offboarding, export, data return]
+  statement: >-
+    When a contract ends, customer data is deleted from production systems within
+    30 days. Backups containing that customer data expire within a further 35 days
+    after the contract ends.
+
+- id: E-13
+  title: Logging and monitoring
+  source: Logging and Monitoring Standard v2.1; SOC 2 control CC7.2
+  control_refs: [CC7.2]
+  owner: Security Operations
+  last_reviewed: 2026-09-09
+  keywords: [logs, logging, log retention, monitoring, siem, alerting, audit logs, retained]
+  statement: >-
+    Security-relevant logs are centralized in the SIEM and retained for one year.
+    Alerts are triaged by the security on-call rotation.
+
+- id: E-14
+  title: Third-party and vendor risk management
+  source: Vendor Risk Management Procedure v2.3; SOC 2 control CC9.2
+  control_refs: [CC9.2]
+  owner: Security GRC
+  last_reviewed: 2026-10-14
+  keywords: [vendor, vendors, third-party, third party, supplier, vendor risk, due diligence, assessment, assess]
+  statement: >-
+    Vendors are tiered by data sensitivity and integration depth. Tier 1 vendors provide
+    a SOC 2 report or equivalent evidence before onboarding and are reassessed annually.
+
+- id: E-15
+  title: Change management
+  source: Secure SDLC Standard v3.0; SOC 2 control CC8.1
+  control_refs: [CC8.1]
+  owner: Engineering
+  last_reviewed: 2026-08-27
+  keywords: [change management, changes, code review, deployment, release, sdlc, peer review, testing]
+  statement: >-
+    Production changes require peer code review and passing automated tests before
+    deployment through the CI/CD pipeline.
+
+- id: E-16
+  title: Data residency
+  source: Hosting Architecture Overview; Enterprise Order Form options
+  control_refs: [C1.1]
+  owner: Infrastructure
+  last_reviewed: 2026-10-20
+  keywords: [hosted, hosting, data residency, region, regions, canada, location, data center, stored]
+  statement: >-
+    Customer data is hosted in AWS United States regions by default. Hosting in the
+    AWS Canada (Central) region is available on Enterprise plans.
+
+- id: E-17
+  title: AI features and customer data
+  source: AI Feature Data Use Statement v1.0
+  control_refs: [P3.1]
+  owner: Product and Privacy
+  sensitive: true   # evidence exists, but answers about AI data use always need owner sign-off
+  last_reviewed: 2026-11-10
+  keywords: [ai, artificial intelligence, machine learning, model, models, llm, train, training, generative]
+  statement: >-
+    AcmeHR AI features use a third-party model provider under zero data retention
+    terms, and customer data is not used to train models. Workspace administrators can
+    turn AI features off.
+
+- id: E-18
+  title: Physical security
+  source: AWS SOC 2 report (inherited controls); CUEC mapping
+  control_refs: [CC6.4]
+  owner: Infrastructure
+  last_reviewed: 2026-06-01
+  keywords: [physical, data centre, data center, facility, facilities, physical access]
+  statement: >-
+    AcmeHR runs on AWS and relies on AWS for physical data centre security, as
+    described in the AWS SOC 2 report.
+
+- id: E-19
+  title: Information security policy governance
+  source: Information Security Policy v6.0; SOC 2 control CC5.3
+  control_refs: [CC5.3, CC2.2]
+  owner: Security GRC
+  last_reviewed: 2026-03-31
+  keywords: [policy, policies, information security policy, approved, reviewed, annually, leadership]
+  statement: >-
+    The information security policy set is reviewed at least annually and approved by
+    the Head of Security.

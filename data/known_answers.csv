@@ -1,0 +1,23 @@
+id,expected_route,expected_evidence,why
+Q01,auto,E-01,Approved Trust Center statement covers it
+Q02,auto,E-02,Approved encryption statement covers it
+Q03,auto,E-02,Approved encryption statement covers it
+Q04,auto,E-03,Approved authentication statement covers it
+Q05,auto,E-03,Approved authentication statement covers it
+Q06,auto,E-04,Approved access review statement covers it
+Q07,auto,E-04,Approved offboarding statement covers it
+Q08,auto,E-05,Approved training statement covers it
+Q09,auto,E-06,Approved hiring statement covers it
+Q10,auto,E-07,Notification commitment already set out in the DPA
+Q11,human,E-09,Evidence is past its review date; a 2024 test cannot be presented as current
+Q12,auto,E-10,Approved BC/DR statement covers it
+Q13,auto,E-11,Approved subprocessor statement covers it
+Q14,auto,E-12,Approved retention statement covers it
+Q15,human,E-17,AI data use always needs Product and Privacy sign-off
+Q16,human,,No FedRAMP evidence exists; must not be inferred from SOC 2
+Q17,auto,E-16,Approved residency statement covers it
+Q18,auto,E-14,Approved vendor risk statement covers it
+Q19,human,,Contract liability is a Legal decision
+Q20,auto,E-13,Approved logging statement covers it
+Q21,auto,E-19,Approved policy governance statement covers it
+Q22,human,,No ISO 27001 certificate exists; must not be inferred from SOC 2

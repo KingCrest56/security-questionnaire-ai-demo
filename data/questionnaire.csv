@@ -1,0 +1,23 @@
+id,style,question
+Q01,SIG-style,Do you have a current SOC 2 Type II report and can you share it with us?
+Q02,CAIQ-style,Is customer data encrypted at rest? Which algorithm is used?
+Q03,CAIQ-style,Is data encrypted in transit over public networks?
+Q04,SIG-style,Do you support SAML single sign-on for our users?
+Q05,CAIQ-style,Is multi-factor authentication required for employee access to production systems?
+Q06,SIG-style,How often are user access rights to production systems reviewed?
+Q07,SIG-style,How quickly is access revoked when an employee leaves the company?
+Q08,SIG-style,Do employees complete security awareness training and how often?
+Q09,SIG-style,Are background checks performed on new employees?
+Q10,SIG-style,Will you notify us of a security breach affecting our data and within what timeframe?
+Q11,SIG-style,When was your last third-party penetration test and can you share the results?
+Q12,CAIQ-style,Describe your backup and disaster recovery testing.
+Q13,CAIQ-style,Do you maintain a list of subprocessors and notify customers of changes?
+Q14,SIG-style,What happens to our data when the contract ends?
+Q15,CAIQ-style,Do you use customer data to train AI or machine learning models?
+Q16,SIG-style,Is your platform FedRAMP authorized?
+Q17,CAIQ-style,Can our data be hosted in Canada?
+Q18,SIG-style,How do you assess the security of your own third-party vendors?
+Q19,SIG-style,Will you accept unlimited liability for data breaches in our contract?
+Q20,CAIQ-style,Are security logs retained and for how long?
+Q21,SIG-style,Is your information security policy reviewed and approved regularly?
+Q22,SIG-style,Do you hold ISO 27001 certification?

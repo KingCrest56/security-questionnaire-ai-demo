@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qdraft"
+version = "0.1.0"
+description = "Evidence-grounded AI drafting for customer security questionnaires, with a human verification gate."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Frank Akah" }]
+dependencies = ["PyYAML>=6.0"]
+
+[project.optional-dependencies]
+llm = ["anthropic>=0.40"]
+dev = ["pytest>=8"]
+
+[project.scripts]
+qdraft = "qdraft.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["qdraft*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
