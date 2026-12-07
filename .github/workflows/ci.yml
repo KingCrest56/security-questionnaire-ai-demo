@@ -22,3 +22,7 @@ jobs:
         run: qdraft eval --as-of 2026-12-01
       - name: Prove the gate catches injected AI errors
         run: qdraft eval --as-of 2026-12-01 --drafter chaos
+      - name: Audit scenario (fails on any missed exception)
+        run: qdraft audit
+      - name: Prove the audit gate catches injected drafting errors
+        run: qdraft audit --drafter chaos

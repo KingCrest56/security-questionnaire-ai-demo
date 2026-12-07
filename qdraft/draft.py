@@ -93,6 +93,7 @@ class ClaudeDrafter:
         self.max_tokens = max_tokens
         self._client = client
         self.name = f"claude:{self.model}"
+        self.system_prompt = SYSTEM_PROMPT.format(company=company)  # fingerprinted in the run record
 
     @property
     def client(self):
@@ -117,7 +118,7 @@ class ClaudeDrafter:
         response = self.client.messages.create(
             model=self.model,
             max_tokens=self.max_tokens,
-            system=SYSTEM_PROMPT.format(company=self.company),
+            system=self.system_prompt,
             messages=[{"role": "user", "content": self.build_user_message(question, hits)}],
         )
         text = "".join(getattr(block, "text", "") for block in response.content).strip()

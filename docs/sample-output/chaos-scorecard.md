@@ -10,6 +10,14 @@
 | Sent to a person unnecessarily | 9 (Q02, Q04, Q06, Q08, Q10, Q12, Q14, Q17, Q20) |
 | Result | PASS |
 
+| Why it went to a person | Items | What to fix |
+|---|---|---|
+| model | 9 of 14 | The evidence was there and the draft misused it. Fix the prompt, retrieval or model. |
+| process | 4 of 14 | The evidence was missing, stale or unreliable. Fix the evidence or the workflow; a better model will not help. |
+| judgment | 2 of 14 | Working as designed. A person owns this decision. |
+
+_An item can have reasons in more than one class._
+
 Injected drafting errors caught by the matching check: 9/9
   - uncited_claim   caught by UNCITED_CLAIM: Is customer data encrypted at rest? Which algorithm is used?
   - wrong_citation  caught by UNKNOWN_CITATION: Do you support SAML single sign-on for our users?

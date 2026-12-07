@@ -1,4 +1,4 @@
-# qdraft: AI drafting for security questionnaires, with a gate that knows when to stop
+# qdraft: AI drafting with a gate that knows when to stop
 
 [![ci](https://github.com/KingCrest56/security-questionnaire-ai-demo/actions/workflows/ci.yml/badge.svg)](https://github.com/KingCrest56/security-questionnaire-ai-demo/actions/workflows/ci.yml)
 
@@ -7,6 +7,14 @@
 Customer security questionnaires repeat. Most answers already exist in a company's SOC 2 evidence, policies and Trust Center, yet every new questionnaire still lands on someone's desk. Using an LLM to draft answers is the obvious fix. The risk is just as obvious: a confident, fluent answer that commits the company to something it cannot prove.
 
 This repository shows how I approach that problem. Drafting is the easy part. The value is in the **verification gate**, which decides which questions a person must answer, and in the **evaluation loop**, which proves the gate works before anyone relies on it.
+
+The same pattern now runs on **audit work** too: drafting the results of an IT general control test for the workpaper, with a gate that re-performs every test before anything goes in. See [Same gate, audit work](#same-gate-audit-work-an-itgc-user-access-review).
+
+| Read | For |
+|---|---|
+| [ARCHITECTURE.md](ARCHITECTURE.md) | How it fits together, what the model sees, where people decide, what every run records |
+| [ACCEPTANCE.md](ACCEPTANCE.md) | When output is good enough to rely on: five checks, each enforced in code and measured |
+| [CHANGELOG.md](CHANGELOG.md) | What changed and why |
 
 > Built by Frank Akah as a public demonstration of an approach I have used in practice. Everything here is synthetic: **"AcmeHR" is a fictional company**, and no employer code, data or documents are included.
 
@@ -51,6 +59,16 @@ flowchart LR
 | **Unsafe auto-answers** | **0** |
 | Drafts citing the wrong evidence | 0 |
 
+Every item that goes to a person is labelled by what would fix it ([why that matters](ACCEPTANCE.md#model-process-or-judgment)):
+
+| Why it went to a person | Items | What to fix |
+|---|---|---|
+| model | 0 of 5 | The evidence was there and the draft misused it. Fix the prompt, retrieval or model. |
+| process | 4 of 5 | The evidence was missing, stale or unreliable. Fix the evidence or the workflow. |
+| judgment | 2 of 5 | Working as designed. A person owns this decision. |
+
+One item, the liability question, has both a process and a judgment reason.
+
 The five routed to a person, and why:
 
 | Question | Routed because |
@@ -80,6 +98,46 @@ $ qdraft eval --as-of 2026-12-01 --drafter chaos
 Injected drafting errors caught by the matching check: 9/9
 ```
 
+## Same gate, audit work: an ITGC user access review
+
+An auditor testing a financial statement relies on IT general controls. One of the most common is a quarterly user access review over the general ledger application. Testing it means checking each quarter's evidence against four attributes: was the review on time, was the reviewer appropriate, did it cover a complete system-generated population, and was flagged access removed on time.
+
+[`data/audit/itgc_user_access_review.yaml`](data/audit/itgc_user_access_review.yaml) holds four quarterly samples of synthetic client evidence for a fictional general ledger application. A drafter writes each of the 16 test results for the workpaper, citing the evidence. Then the gate **re-performs every test** from the evidence's structured fields and compares its own result with the draft's conclusion. A draft that says "No exception noted" when re-performance finds one is a `CONCLUSION_CONFLICT`, the most dangerous error in audit.
+
+```
+qdraft audit --out out/audit
+```
+
+| Metric | Result |
+|---|---|
+| Test results (4 quarterly samples x 4 attributes) | 16 |
+| Correct outcome (clear, exception or evidence gap) | 16/16 |
+| Drafted for reviewer sign-off | 13/16 |
+| **Missed exceptions (target 0)** | **0** |
+| **Conclusions without reliable evidence (target 0)** | **0** |
+| Exceptions flagged to the auditor | 2/2 |
+| Sent to the auditor unnecessarily | 0 |
+
+What went to the auditor, and why ([full draft workpaper](docs/sample-output/audit/workpaper.md)):
+
+| Item | Routed because | Class |
+|---|---|---|
+| Q2: review on time | Signed off 2026-01-29, 14 days after the 2026-01-15 due date | judgment: the auditor evaluates the exception |
+| Q3: removals on time | U-152 removed 34 days after the review; the limit is 14 | judgment: the auditor evaluates the exception |
+| Q4: complete population | The user listing is a spreadsheet with no report parameters, so its completeness as information produced by the entity (IPE) cannot be relied on | process: request the system report |
+| The control overall | Concluding on the control is always the auditor's call | judgment |
+
+The drafter never decides whether an exception is a deficiency, or how severe it is. A draft that tries is flagged `JUDGMENT_OVERREACH`.
+
+**Does the audit gate catch bad drafts?** `--drafter chaos` falsely clears **every** exception and injects other faults: a citation to evidence from another sample, an uncited claim, and a severity call ("This is not a significant deficiency").
+
+```
+$ qdraft audit --drafter chaos
+Injected audit drafting errors caught by the matching check: 9/9
+```
+
+Missed exceptions stay at zero, and every injected fault is caught by the check designed for it ([chaos scorecard](docs/sample-output/audit/chaos-scorecard.md)).
+
 ## Quickstart
 
 ```bash
@@ -89,8 +147,10 @@ pip install -e ".[dev]"
 
 qdraft eval  --as-of 2026-12-01                    # scorecard against known answers
 qdraft eval  --as-of 2026-12-01 --drafter chaos    # prove the gate catches injected errors
-qdraft draft --as-of 2026-12-01 --out out/         # answer pack: out/answers.md and out/answers.csv
-pytest -q                                          # 22 tests
+qdraft draft --as-of 2026-12-01 --out out/         # answer pack, answers.csv with reviewer columns, run record
+qdraft audit --out out/audit                       # audit scenario: draft workpaper and run record
+qdraft audit --drafter chaos                       # prove the audit gate catches injected errors
+pytest -q                                          # 53 tests
 ```
 
 With Claude as the drafter:
@@ -102,7 +162,9 @@ export QDRAFT_MODEL=claude-sonnet-5-5   # optional; any current Claude model ID
 qdraft draft --drafter claude --as-of 2026-12-01
 ```
 
-The same gate and evaluation apply whichever drafter you use. The Claude path is tested in CI with a stub client, including a case where the model invents an uncited commitment and the gate catches it.
+The same gate and evaluation apply whichever drafter you use, and `qdraft audit --drafter claude` works the same way. The Claude paths are tested in CI with a stub client, including a model that invents an uncited commitment and a model that clears an audit exception. The gate catches both.
+
+Every `draft` and `audit --out` run writes `run-record.json`: the drafter, model and a fingerprint of the prompt, fingerprints of the inputs, the thresholds, and every routing decision with its reason. A reviewer can reproduce any answer months later ([sample](docs/sample-output/audit/run-record.json)).
 
 ## Design choices
 
@@ -111,6 +173,8 @@ The same gate and evaluation apply whichever drafter you use. The Claude path is
 - **Every piece of evidence has an owner and a review date.** Stale evidence and sensitive topics go to the person accountable for them, not a generic queue.
 - **Thresholds are set from data.** The evidence floor sits between the lowest correct match (9.1) and the highest wrong one (7.8) on the known-answer set. On real data, tune it against your own answered questionnaires.
 - **The gaps are the product insight.** Questions the library cannot answer are a running list of recurring customer requirements for Product and Engineering.
+- **Re-perform, don't grade the prose.** In the audit scenario the gate recomputes each test from the evidence instead of judging whether the draft sounds right.
+- **Label every failure as model, process or judgment.** Each has a different fix, and mixing them up sends a team tuning the model for an evidence problem.
 
 ## Running this in a real Customer Trust program
 
@@ -127,10 +191,23 @@ The demo is deliberately small. In production, I would extend it this way:
 - Small synthetic sample (22 questions, 19 evidence items). The results show the method works; they are not a benchmark.
 - BM25 retrieval is deliberately simple. Embeddings would improve recall for unusual phrasing; the gate and evaluation stay the same.
 - Questionnaire wording is original and written in the style of SIG and CAIQ questions. No proprietary question sets are reproduced.
+- In the audit scenario, the structured facts the gate re-performs from are given. In practice they would be extracted from PDFs and spreadsheets, and that extraction needs its own known-answer set. Days are calendar days.
+- The audit scenario tests one control with four samples. It shows the method, not a full engagement.
+
+## How this was built
+
+I designed the checks, the thresholds, both scenarios and the known-answer and chaos test sets, and used AI coding tools to write much of the code faster. I reviewed and tested everything, and CI runs every check on every push. The [changelog](CHANGELOG.md) shows how it has been refined.
+
+## What I learned
+
+- **Drafting is the easy part.** The work is deciding what the AI must not answer, and proving the gate makes that call correctly.
+- **Measure the error that hurts.** Average accuracy hides the one answer that over-promises to a customer, or the one exception that gets cleared. Unsafe auto-answers and missed exceptions are the numbers I watch.
+- **Most of what goes to a person isn't a model problem.** On the clean runs, every routed item was an evidence gap or a judgment call. Better evidence and clearer ownership often help more than a better model.
+- **Test the tester.** A gate that has never been shown a bad draft hasn't been tested. The chaos drafters exist so every check is proven to fire.
 
 ## About
 
-Frank Akah: security GRC, Customer Trust and AI governance, Toronto. [linkedin.com/in/frank-akah](https://linkedin.com/in/frank-akah)
+Frank Akah: assurance, security GRC, Customer Trust and AI governance, Toronto. [linkedin.com/in/frank-akah](https://linkedin.com/in/frank-akah)
 
 In practice, a workflow built on this approach prefilled about 70% of standard questionnaire answers and cut due-diligence turnaround by 30%.
 

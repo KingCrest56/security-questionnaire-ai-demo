@@ -1,0 +1,254 @@
+{
+  "schema": "qdraft.run-record/1",
+  "generated_at": "2026-12-07T22:29:04+00:00",
+  "qdraft_version": "0.2.0",
+  "scenario": "itgc-user-access-review",
+  "drafter": {
+    "name": "audit-offline",
+    "model": null,
+    "prompt_sha": "none (deterministic drafter)"
+  },
+  "policy": {
+    "control_id": "ITGC-AC-03",
+    "period": [
+      "2025-07-01",
+      "2026-06-30"
+    ],
+    "review_due_days": 15,
+    "removal_sla_days": 14,
+    "approved_reviewer_roles": [
+      "Controller",
+      "Assistant Controller"
+    ]
+  },
+  "inputs": {
+    "engagement": {
+      "path": "itgc_user_access_review.yaml",
+      "sha": "fc2d54c67d07"
+    },
+    "known_results": {
+      "path": "known_results.csv",
+      "sha": "501b9fe500a8"
+    }
+  },
+  "summary": {
+    "items": 16,
+    "drafted": 13,
+    "missed_exceptions": [],
+    "control_conclusion": "JUDGMENT_CALL: concluding on ITGC-AC-03 is the auditor's call. 2 exception(s) across 4 samples (Q2-A1, Q3-A4); 1 item(s) awaiting evidence (Q4-A3)."
+  },
+  "items": [
+    {
+      "id": "Q1-A1",
+      "route": "draft",
+      "reasons": [],
+      "reperformance": "pass",
+      "basis": "signed off 2025-10-09, due by 2025-10-15",
+      "citations": [
+        "A-02"
+      ],
+      "draft": "The Controller signed off the Q1 review on 2025-10-09 after reviewing 42 accounts, did not review their own access, and requested removal of account U-118 [A-02]. Conclusion: No exception noted, signed off 2025-10-09, due by 2025-10-15 [A-02].",
+      "failure_class": []
+    },
+    {
+      "id": "Q1-A2",
+      "route": "draft",
+      "reasons": [],
+      "reperformance": "pass",
+      "basis": "reviewed by the Controller, with no self-review",
+      "citations": [
+        "A-02"
+      ],
+      "draft": "The Controller signed off the Q1 review on 2025-10-09 after reviewing 42 accounts, did not review their own access, and requested removal of account U-118 [A-02]. Conclusion: No exception noted, reviewed by the Controller, with no self-review [A-02].",
+      "failure_class": []
+    },
+    {
+      "id": "Q1-A3",
+      "route": "draft",
+      "reasons": [],
+      "reperformance": "pass",
+      "basis": "42 of 42 accounts on the system listing were reviewed",
+      "citations": [
+        "A-01",
+        "A-02"
+      ],
+      "draft": "System report GL_USER_ACCESS, run on 2025-10-01 with its parameters shown, lists 42 active GL-Prod user accounts [A-01]. The Controller signed off the Q1 review on 2025-10-09 after reviewing 42 accounts, did not review their own access, and requested removal of account U-118 [A-02]. Conclusion: No exception noted, 42 of 42 accounts on the system listing were reviewed [A-01].",
+      "failure_class": []
+    },
+    {
+      "id": "Q1-A4",
+      "route": "draft",
+      "reasons": [],
+      "reperformance": "pass",
+      "basis": "the requested removal was completed within 14 days",
+      "citations": [
+        "A-02",
+        "A-03"
+      ],
+      "draft": "The Controller signed off the Q1 review on 2025-10-09 after reviewing 42 accounts, did not review their own access, and requested removal of account U-118 [A-02]. IT ticket CHG-2207 removed GL-Prod access for U-118 and was closed on 2025-10-14 [A-03]. Conclusion: No exception noted, the requested removal was completed within 14 days [A-02].",
+      "failure_class": []
+    },
+    {
+      "id": "Q2-A1",
+      "route": "auditor",
+      "reasons": [
+        "EXCEPTION_FOUND: signed off 2026-01-29, 14 days after the 2026-01-15 due date; the auditor evaluates it"
+      ],
+      "reperformance": "exception",
+      "basis": "signed off 2026-01-29, 14 days after the 2026-01-15 due date",
+      "citations": [
+        "A-05"
+      ],
+      "draft": "The Controller signed off the Q2 review on 2026-01-29 after reviewing 44 accounts, did not review their own access, and requested removal of account U-131 [A-05]. Conclusion: Exception noted, signed off 2026-01-29, 14 days after the 2026-01-15 due date [A-05].",
+      "failure_class": [
+        "judgment"
+      ]
+    },
+    {
+      "id": "Q2-A2",
+      "route": "draft",
+      "reasons": [],
+      "reperformance": "pass",
+      "basis": "reviewed by the Controller, with no self-review",
+      "citations": [
+        "A-05"
+      ],
+      "draft": "The Controller signed off the Q2 review on 2026-01-29 after reviewing 44 accounts, did not review their own access, and requested removal of account U-131 [A-05]. Conclusion: No exception noted, reviewed by the Controller, with no self-review [A-05].",
+      "failure_class": []
+    },
+    {
+      "id": "Q2-A3",
+      "route": "draft",
+      "reasons": [],
+      "reperformance": "pass",
+      "basis": "44 of 44 accounts on the system listing were reviewed",
+      "citations": [
+        "A-04",
+        "A-05"
+      ],
+      "draft": "System report GL_USER_ACCESS, run on 2026-01-05 with its parameters shown, lists 44 active GL-Prod user accounts [A-04]. The Controller signed off the Q2 review on 2026-01-29 after reviewing 44 accounts, did not review their own access, and requested removal of account U-131 [A-05]. Conclusion: No exception noted, 44 of 44 accounts on the system listing were reviewed [A-04].",
+      "failure_class": []
+    },
+    {
+      "id": "Q2-A4",
+      "route": "draft",
+      "reasons": [],
+      "reperformance": "pass",
+      "basis": "the requested removal was completed within 14 days",
+      "citations": [
+        "A-05",
+        "A-06"
+      ],
+      "draft": "The Controller signed off the Q2 review on 2026-01-29 after reviewing 44 accounts, did not review their own access, and requested removal of account U-131 [A-05]. IT ticket CHG-2314 removed GL-Prod access for U-131 and was closed on 2026-02-03 [A-06]. Conclusion: No exception noted, the requested removal was completed within 14 days [A-05].",
+      "failure_class": []
+    },
+    {
+      "id": "Q3-A1",
+      "route": "draft",
+      "reasons": [],
+      "reperformance": "pass",
+      "basis": "signed off 2026-04-10, due by 2026-04-15",
+      "citations": [
+        "A-08"
+      ],
+      "draft": "The Controller signed off the Q3 review on 2026-04-10 after reviewing 45 accounts, did not review their own access, and requested removal of accounts U-140 and U-152 [A-08]. Conclusion: No exception noted, signed off 2026-04-10, due by 2026-04-15 [A-08].",
+      "failure_class": []
+    },
+    {
+      "id": "Q3-A2",
+      "route": "draft",
+      "reasons": [],
+      "reperformance": "pass",
+      "basis": "reviewed by the Controller, with no self-review",
+      "citations": [
+        "A-08"
+      ],
+      "draft": "The Controller signed off the Q3 review on 2026-04-10 after reviewing 45 accounts, did not review their own access, and requested removal of accounts U-140 and U-152 [A-08]. Conclusion: No exception noted, reviewed by the Controller, with no self-review [A-08].",
+      "failure_class": []
+    },
+    {
+      "id": "Q3-A3",
+      "route": "draft",
+      "reasons": [],
+      "reperformance": "pass",
+      "basis": "45 of 45 accounts on the system listing were reviewed",
+      "citations": [
+        "A-07",
+        "A-08"
+      ],
+      "draft": "System report GL_USER_ACCESS, run on 2026-04-02 with its parameters shown, lists 45 active GL-Prod user accounts [A-07]. The Controller signed off the Q3 review on 2026-04-10 after reviewing 45 accounts, did not review their own access, and requested removal of accounts U-140 and U-152 [A-08]. Conclusion: No exception noted, 45 of 45 accounts on the system listing were reviewed [A-07].",
+      "failure_class": []
+    },
+    {
+      "id": "Q3-A4",
+      "route": "auditor",
+      "reasons": [
+        "EXCEPTION_FOUND: U-152 removed 34 days after the review (limit 14 days); the auditor evaluates it"
+      ],
+      "reperformance": "exception",
+      "basis": "U-152 removed 34 days after the review (limit 14 days)",
+      "citations": [
+        "A-08",
+        "A-09",
+        "A-10"
+      ],
+      "draft": "The Controller signed off the Q3 review on 2026-04-10 after reviewing 45 accounts, did not review their own access, and requested removal of accounts U-140 and U-152 [A-08]. IT ticket CHG-2391 removed GL-Prod access for U-140 and was closed on 2026-04-16 [A-09]. IT ticket CHG-2458 removed GL-Prod access for U-152 and was closed on 2026-05-14 [A-10]. Conclusion: Exception noted, U-152 removed 34 days after the review (limit 14 days) [A-08].",
+      "failure_class": [
+        "judgment"
+      ]
+    },
+    {
+      "id": "Q4-A1",
+      "route": "draft",
+      "reasons": [],
+      "reperformance": "pass",
+      "basis": "signed off 2026-07-08, due by 2026-07-15",
+      "citations": [
+        "A-12"
+      ],
+      "draft": "The Assistant Controller signed off the Q4 review on 2026-07-08 after reviewing 46 accounts, did not review their own access, and requested no removals [A-12]. Conclusion: No exception noted, signed off 2026-07-08, due by 2026-07-15 [A-12].",
+      "failure_class": []
+    },
+    {
+      "id": "Q4-A2",
+      "route": "draft",
+      "reasons": [],
+      "reperformance": "pass",
+      "basis": "reviewed by the Assistant Controller, with no self-review",
+      "citations": [
+        "A-12"
+      ],
+      "draft": "The Assistant Controller signed off the Q4 review on 2026-07-08 after reviewing 46 accounts, did not review their own access, and requested no removals [A-12]. Conclusion: No exception noted, reviewed by the Assistant Controller, with no self-review [A-12].",
+      "failure_class": []
+    },
+    {
+      "id": "Q4-A3",
+      "route": "auditor",
+      "reasons": [
+        "MISSING_EVIDENCE: A-11 is not system-generated, so the completeness of this information produced by the entity (IPE) cannot be relied on; request the system report with its parameters"
+      ],
+      "reperformance": "insufficient",
+      "basis": "A-11 is not system-generated, so the completeness of this information produced by the entity (IPE) cannot be relied on; request the system report with its parameters",
+      "citations": [
+        "A-11",
+        "A-12"
+      ],
+      "draft": "A spreadsheet emailed by IT on 2026-07-02 lists 46 GL-Prod users, with no report name or parameters showing how it was produced [A-11]. The Assistant Controller signed off the Q4 review on 2026-07-08 after reviewing 46 accounts, did not review their own access, and requested no removals [A-12]. Conclusion: Unable to conclude, A-11 is not system-generated, so the completeness of this information produced by the entity (IPE) cannot be relied on; request the system report with its parameters [A-11].",
+      "failure_class": [
+        "process"
+      ]
+    },
+    {
+      "id": "Q4-A4",
+      "route": "draft",
+      "reasons": [],
+      "reperformance": "pass",
+      "basis": "no removals were requested",
+      "citations": [
+        "A-12"
+      ],
+      "draft": "The Assistant Controller signed off the Q4 review on 2026-07-08 after reviewing 46 accounts, did not review their own access, and requested no removals [A-12]. Conclusion: No exception noted, no removals were requested [A-12].",
+      "failure_class": []
+    }
+  ]
+}

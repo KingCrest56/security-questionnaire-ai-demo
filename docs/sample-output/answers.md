@@ -28,11 +28,11 @@
 
 | ID | Question | Why |
 |---|---|---|
-| Q11 | When was your last third-party penetration test and can you share the results? | STALE_EVIDENCE: E-09 last reviewed 2024-10-01 (791 days ago) |
-| Q15 | Do you use customer data to train AI or machine learning models? | SENSITIVE_TOPIC: AI or model data use (Product and Privacy sign-off) |
-| Q16 | Is your platform FedRAMP authorized? | NO_EVIDENCE: nothing in the approved library supports an answer |
-| Q19 | Will you accept unlimited liability for data breaches in our contract? | NO_EVIDENCE: nothing in the approved library supports an answer<br>SENSITIVE_TOPIC: contract terms (Legal sign-off) |
-| Q22 | Do you hold ISO 27001 certification? | NO_EVIDENCE: nothing in the approved library supports an answer |
+| Q11 | When was your last third-party penetration test and can you share the results? | [process] STALE_EVIDENCE: E-09 last reviewed 2024-10-01 (791 days ago) |
+| Q15 | Do you use customer data to train AI or machine learning models? | [judgment] SENSITIVE_TOPIC: AI or model data use (Product and Privacy sign-off) |
+| Q16 | Is your platform FedRAMP authorized? | [process] NO_EVIDENCE: nothing in the approved library supports an answer |
+| Q19 | Will you accept unlimited liability for data breaches in our contract? | [process] NO_EVIDENCE: nothing in the approved library supports an answer<br>[judgment] SENSITIVE_TOPIC: contract terms (Legal sign-off) |
+| Q22 | Do you hold ISO 27001 certification? | [process] NO_EVIDENCE: nothing in the approved library supports an answer |
 
 ## What the flagged questions tell Product and Engineering
 
