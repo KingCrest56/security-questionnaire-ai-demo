@@ -20,6 +20,7 @@ from .models import load_evidence, load_known_answers, load_questions
 from .pipeline import run
 from .report import answers_csv, answers_markdown, scorecard_markdown
 from .retrieve import EvidenceIndex
+from . import runlog
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
@@ -66,8 +67,23 @@ def main(argv: list[str] | None = None) -> int:
         (out / "answers.md").write_text(answers_markdown(results), encoding="utf-8")
         answers_csv(results, out / "answers.csv")
         auto = sum(r.route == "auto" for r in results)
+        record = runlog.run_record(
+            scenario="security-questionnaire",
+            drafter=drafter,
+            policy={"min_score": policy.min_score, "max_evidence_age_days": policy.max_evidence_age_days,
+                    "as_of": policy.as_of.isoformat()},
+            inputs={"evidence": args.evidence, "questionnaire": args.questionnaire},
+            summary={"items": len(results), "drafted": auto, "routed_to_person": len(results) - auto},
+            items=[{
+                "id": r.question.id, "route": r.route, "reasons": r.reasons,
+                "citations": list(r.draft.citations) if r.draft else [],
+                "evidence_retrieved": list(r.evidence_ids),
+                "draft": r.draft.text if r.draft else "",
+            } for r in results],
+        )
+        runlog.write(record, out / "run-record.json")
         print(f"{auto}/{len(results)} drafted from evidence, {len(results) - auto} routed to a person. "
-              f"Wrote {out / 'answers.md'} and {out / 'answers.csv'}")
+              f"Wrote {out / 'answers.md'}, {out / 'answers.csv'} and {out / 'run-record.json'}")
         return 0
 
     card = score(results, load_known_answers(args.known))
