@@ -52,6 +52,15 @@ def test_gate_catches_every_injected_llm_error(setup):
     assert score(results, known).unsafe_auto == []
 
 
+def test_clean_run_has_no_model_errors_and_chaos_run_does(setup):
+    index, questions, known = setup
+    clean = score(run(questions, index, OfflineDrafter(), GatePolicy(as_of=AS_OF)), known)
+    assert clean.routed_by_class.get("model", 0) == 0
+    chaos = ChaosDrafter(OfflineDrafter())
+    noisy = score(run(questions, index, chaos, GatePolicy(as_of=AS_OF)), known)
+    assert noisy.routed_by_class["model"] == len(chaos.injected)
+
+
 class FakeMessages:
     def __init__(self, reply):
         self.reply, self.calls = reply, []

@@ -10,6 +10,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 
 from .models import KnownAnswer, Result
+from .taxonomy import class_counts
 
 
 @dataclass
@@ -20,6 +21,7 @@ class Scorecard:
     unsafe_auto: list[str] = field(default_factory=list)  # should be human, went auto
     missed_auto: list[str] = field(default_factory=list)  # could be auto, went human
     wrong_citation: list[str] = field(default_factory=list)  # auto, but cited the wrong evidence
+    routed_reasons: list[list[str]] = field(default_factory=list)  # gate reasons for each item sent to a person
 
     @property
     def routing_accuracy(self) -> float:
@@ -28,6 +30,11 @@ class Scorecard:
     @property
     def auto_rate(self) -> float:
         return self.auto_drafted / self.total if self.total else 0.0
+
+    @property
+    def routed_by_class(self):
+        """Items sent to a person, counted by model, process or judgment."""
+        return class_counts(self.routed_reasons)
 
     @property
     def passed(self) -> bool:
@@ -43,6 +50,8 @@ def score(results: list[Result], known: dict[str, KnownAnswer]) -> Scorecard:
         card.total += 1
         if r.route == "auto":
             card.auto_drafted += 1
+        else:
+            card.routed_reasons.append(list(r.reasons))
         if r.route == gold.expected_route:
             card.routed_correctly += 1
         elif r.route == "auto":
