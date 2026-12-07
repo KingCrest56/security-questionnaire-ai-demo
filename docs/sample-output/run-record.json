@@ -1,0 +1,329 @@
+{
+  "schema": "qdraft.run-record/1",
+  "generated_at": "2026-12-07T21:37:00+00:00",
+  "qdraft_version": "0.2.0",
+  "scenario": "security-questionnaire",
+  "drafter": {
+    "name": "offline-extractive",
+    "model": null,
+    "prompt_sha": "none (deterministic drafter)"
+  },
+  "policy": {
+    "min_score": 8.5,
+    "max_evidence_age_days": 365,
+    "as_of": "2026-12-01"
+  },
+  "inputs": {
+    "evidence": {
+      "path": "evidence.yaml",
+      "sha": "ecec487cb2f0"
+    },
+    "questionnaire": {
+      "path": "questionnaire.csv",
+      "sha": "cd5794c696aa"
+    }
+  },
+  "summary": {
+    "items": 22,
+    "drafted": 17,
+    "routed_to_person": 5
+  },
+  "items": [
+    {
+      "id": "Q01",
+      "route": "auto",
+      "reasons": [],
+      "citations": [
+        "E-01"
+      ],
+      "evidence_retrieved": [
+        "E-01"
+      ],
+      "draft": "AcmeHR completes an annual SOC 2 Type II audit covering the Security, Availability and Confidentiality Trust Services Criteria [E-01]. The current report is available to customers and prospects under NDA through the AcmeHR Trust Center [E-01].",
+      "failure_class": []
+    },
+    {
+      "id": "Q02",
+      "route": "auto",
+      "reasons": [],
+      "citations": [
+        "E-02"
+      ],
+      "evidence_retrieved": [
+        "E-02"
+      ],
+      "draft": "Customer data is encrypted at rest using AES-256 with keys managed in AWS KMS [E-02]. Data in transit over public networks is encrypted using TLS 1.2 or higher [E-02].",
+      "failure_class": []
+    },
+    {
+      "id": "Q03",
+      "route": "auto",
+      "reasons": [],
+      "citations": [
+        "E-02"
+      ],
+      "evidence_retrieved": [
+        "E-02"
+      ],
+      "draft": "Data in transit over public networks is encrypted using TLS 1.2 or higher [E-02].",
+      "failure_class": []
+    },
+    {
+      "id": "Q04",
+      "route": "auto",
+      "reasons": [],
+      "citations": [
+        "E-03"
+      ],
+      "evidence_retrieved": [
+        "E-03"
+      ],
+      "draft": "Customers can enable SAML 2.0 single sign-on for their users [E-03].",
+      "failure_class": []
+    },
+    {
+      "id": "Q05",
+      "route": "auto",
+      "reasons": [],
+      "citations": [
+        "E-03"
+      ],
+      "evidence_retrieved": [
+        "E-03"
+      ],
+      "draft": "Multi-factor authentication is enforced for all workforce access to production systems [E-03].",
+      "failure_class": []
+    },
+    {
+      "id": "Q06",
+      "route": "auto",
+      "reasons": [],
+      "citations": [
+        "E-04"
+      ],
+      "evidence_retrieved": [
+        "E-04"
+      ],
+      "draft": "Privileged and production access is reviewed quarterly by system owners [E-04].",
+      "failure_class": []
+    },
+    {
+      "id": "Q07",
+      "route": "auto",
+      "reasons": [],
+      "citations": [
+        "E-04"
+      ],
+      "evidence_retrieved": [
+        "E-04"
+      ],
+      "draft": "Access is provisioned and removed through the HRIS-driven identity workflow, and access for departing employees is revoked within one business day of termination [E-04].",
+      "failure_class": []
+    },
+    {
+      "id": "Q08",
+      "route": "auto",
+      "reasons": [],
+      "citations": [
+        "E-05"
+      ],
+      "evidence_retrieved": [
+        "E-05"
+      ],
+      "draft": "Employees complete security awareness training at hire and annually thereafter [E-05].",
+      "failure_class": []
+    },
+    {
+      "id": "Q09",
+      "route": "auto",
+      "reasons": [],
+      "citations": [
+        "E-06"
+      ],
+      "evidence_retrieved": [
+        "E-06"
+      ],
+      "draft": "Background checks are completed for employees before their start date, where permitted by local law [E-06].",
+      "failure_class": []
+    },
+    {
+      "id": "Q10",
+      "route": "auto",
+      "reasons": [],
+      "citations": [
+        "E-07"
+      ],
+      "evidence_retrieved": [
+        "E-07"
+      ],
+      "draft": "Customers are notified without undue delay, and within 72 hours, of a confirmed security breach affecting their data, as set out in the Data Processing Addendum [E-07].",
+      "failure_class": []
+    },
+    {
+      "id": "Q11",
+      "route": "human",
+      "reasons": [
+        "STALE_EVIDENCE: E-09 last reviewed 2024-10-01 (791 days ago)"
+      ],
+      "citations": [
+        "E-09"
+      ],
+      "evidence_retrieved": [
+        "E-09"
+      ],
+      "draft": "AcmeHR engages an independent firm to perform an annual penetration test of the application and infrastructure [E-09].",
+      "failure_class": [
+        "process"
+      ]
+    },
+    {
+      "id": "Q12",
+      "route": "auto",
+      "reasons": [],
+      "citations": [
+        "E-10"
+      ],
+      "evidence_retrieved": [
+        "E-10"
+      ],
+      "draft": "Daily backups of production data are stored in a separate AWS region [E-10]. Disaster recovery procedures are tested at least annually, with a recovery point objective of 24 hours and a recovery time objective of 8 hours [E-10].",
+      "failure_class": []
+    },
+    {
+      "id": "Q13",
+      "route": "auto",
+      "reasons": [],
+      "citations": [
+        "E-11"
+      ],
+      "evidence_retrieved": [
+        "E-11"
+      ],
+      "draft": "AcmeHR publishes its current subprocessor list on the Trust Center [E-11]. Customers who subscribe to updates are notified at least 30 days before a new subprocessor begins processing their data [E-11].",
+      "failure_class": []
+    },
+    {
+      "id": "Q14",
+      "route": "auto",
+      "reasons": [],
+      "citations": [
+        "E-12"
+      ],
+      "evidence_retrieved": [
+        "E-12"
+      ],
+      "draft": "When a contract ends, customer data is deleted from production systems within 30 days [E-12]. Backups containing that customer data expire within a further 35 days after the contract ends [E-12].",
+      "failure_class": []
+    },
+    {
+      "id": "Q15",
+      "route": "human",
+      "reasons": [
+        "SENSITIVE_TOPIC: AI or model data use (Product and Privacy sign-off)"
+      ],
+      "citations": [
+        "E-17"
+      ],
+      "evidence_retrieved": [
+        "E-17"
+      ],
+      "draft": "AcmeHR AI features use a third-party model provider under zero data retention terms, and customer data is not used to train models [E-17].",
+      "failure_class": [
+        "judgment"
+      ]
+    },
+    {
+      "id": "Q16",
+      "route": "human",
+      "reasons": [
+        "NO_EVIDENCE: nothing in the approved library supports an answer"
+      ],
+      "citations": [],
+      "evidence_retrieved": [],
+      "draft": "",
+      "failure_class": [
+        "process"
+      ]
+    },
+    {
+      "id": "Q17",
+      "route": "auto",
+      "reasons": [],
+      "citations": [
+        "E-16"
+      ],
+      "evidence_retrieved": [
+        "E-16"
+      ],
+      "draft": "Customer data is hosted in AWS United States regions by default [E-16]. Hosting in the AWS Canada (Central) region is available on Enterprise plans [E-16].",
+      "failure_class": []
+    },
+    {
+      "id": "Q18",
+      "route": "auto",
+      "reasons": [],
+      "citations": [
+        "E-14"
+      ],
+      "evidence_retrieved": [
+        "E-14"
+      ],
+      "draft": "Vendors are tiered by data sensitivity and integration depth [E-14]. Tier 1 vendors provide a SOC 2 report or equivalent evidence before onboarding and are reassessed annually [E-14].",
+      "failure_class": []
+    },
+    {
+      "id": "Q19",
+      "route": "human",
+      "reasons": [
+        "NO_EVIDENCE: nothing in the approved library supports an answer",
+        "SENSITIVE_TOPIC: contract terms (Legal sign-off)"
+      ],
+      "citations": [],
+      "evidence_retrieved": [],
+      "draft": "",
+      "failure_class": [
+        "process",
+        "judgment"
+      ]
+    },
+    {
+      "id": "Q20",
+      "route": "auto",
+      "reasons": [],
+      "citations": [
+        "E-13"
+      ],
+      "evidence_retrieved": [
+        "E-13"
+      ],
+      "draft": "Security-relevant logs are centralized in the SIEM and retained for one year [E-13].",
+      "failure_class": []
+    },
+    {
+      "id": "Q21",
+      "route": "auto",
+      "reasons": [],
+      "citations": [
+        "E-19"
+      ],
+      "evidence_retrieved": [
+        "E-19"
+      ],
+      "draft": "The information security policy set is reviewed at least annually and approved by the Head of Security [E-19].",
+      "failure_class": []
+    },
+    {
+      "id": "Q22",
+      "route": "human",
+      "reasons": [
+        "NO_EVIDENCE: nothing in the approved library supports an answer"
+      ],
+      "citations": [],
+      "evidence_retrieved": [],
+      "draft": "",
+      "failure_class": [
+        "process"
+      ]
+    }
+  ]
+}

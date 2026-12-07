@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "qdraft"
-version = "0.1.0"
-description = "Evidence-grounded AI drafting for customer security questionnaires, with a human verification gate."
+version = "0.2.0"
+description = "Evidence-grounded AI drafting with a verification gate: security questionnaires and audit control tests."
 readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }

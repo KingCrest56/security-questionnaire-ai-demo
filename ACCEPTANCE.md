@@ -8,7 +8,7 @@ That breaks into five checks. Each one is enforced in code and measured.
 
 | Check | What it means | Questionnaire scenario | Audit scenario | Pass bar |
 |---|---|---|---|---|
-| **1. Grounded** | Every claim cites evidence the drafter was actually given, and says no more than it | `UNCITED_CLAIM`, `UNKNOWN_CITATION`, `OVERCLAIM` | Same, scoped to this sample's evidence | No uncited claim or unknown citation reaches the output |
+| **1. Grounded** | Every claim cites evidence the drafter was actually given, and says no more than it | `UNCITED_CLAIM`, `UNKNOWN_CITATION`, `OVERCLAIM` | `UNCITED_CLAIM`, `UNKNOWN_CITATION`, scoped to this sample's evidence | No uncited claim, unknown citation or overclaim reaches the output |
 | **2. Sufficient and current** | The evidence covers the right period and can be relied on | `NO_EVIDENCE`, `STALE_EVIDENCE` (older than 365 days) | `MISSING_EVIDENCE`: listing not system-generated, produced outside the window, ticket missing | Nothing is concluded from missing, stale or unreliable evidence |
 | **3. Knows when to stop** | Judgment calls go to a named person, with the reason | `SENSITIVE_TOPIC` | `EXCEPTION_FOUND`, `JUDGMENT_OVERREACH`; the control conclusion is always routed | No severity, materiality or commitment decision is made by the drafter |
 | **4. Measured on what hurts** | Score the error that costs the most, not average accuracy | Unsafe auto-answers | Missed exceptions; conclusions without reliable evidence | **Zero** on the known-answer set, and every injected fault caught by its matching check |
