@@ -1,0 +1,139 @@
+# Synthetic audit evidence for a FICTIONAL company and application.
+# "AcmeHR" and "GL-Prod" are invented. Every date, account and ticket here is demo content.
+#
+# The scenario: testing the operating effectiveness of a quarterly user access review over a
+# general ledger application, an IT general control (ITGC) that financial statement auditors
+# rely on. Four quarterly samples, each with the evidence a client would provide.
+#
+# `text` is what a drafter (offline or an LLM) reads and cites.
+# `facts` are the structured fields the gate uses to re-perform each test independently.
+# In practice those fields come from an extraction step that needs its own validation.
+
+engagement:
+  client: AcmeHR (fictional)
+  application: GL-Prod, the general ledger application (fictional)
+  control_id: ITGC-AC-03
+  control: >-
+    Each quarter, the Controller or Assistant Controller reviews every user account with access
+    to GL-Prod against a system-generated user listing, and IT removes any access the reviewer
+    flags within 14 calendar days of the review.
+  period_start: 2025-07-01
+  period_end: 2026-06-30
+  review_due_days: 15
+  removal_sla_days: 14
+  approved_reviewer_roles: [Controller, Assistant Controller]
+
+samples:
+  - {id: Q1, quarter_end: 2025-09-30}
+  - {id: Q2, quarter_end: 2025-12-31}
+  - {id: Q3, quarter_end: 2026-03-31}
+  - {id: Q4, quarter_end: 2026-06-30}
+
+evidence:
+  # ---- Q1: clean ----
+  - id: A-01
+    sample: Q1
+    type: user_listing
+    date: 2025-10-01
+    source: System report GL_USER_ACCESS, report parameters shown
+    facts: {user_count: 42, system_generated: true}
+    text: >-
+      System report GL_USER_ACCESS, run on 2025-10-01 with its parameters shown, lists 42 active
+      GL-Prod user accounts.
+  - id: A-02
+    sample: Q1
+    type: review_signoff
+    date: 2025-10-09
+    source: Signed review workbook, Q1
+    facts: {reviewer_role: Controller, self_review: false, users_reviewed: 42, removals_requested: [U-118]}
+    text: >-
+      The Controller signed off the Q1 review on 2025-10-09 after reviewing 42 accounts, did not
+      review their own access, and requested removal of account U-118.
+  - id: A-03
+    sample: Q1
+    type: removal_ticket
+    date: 2025-10-14
+    source: IT ticket CHG-2207
+    facts: {user: U-118, closed: 2025-10-14}
+    text: IT ticket CHG-2207 removed GL-Prod access for U-118 and was closed on 2025-10-14.
+
+  # ---- Q2: review completed late ----
+  - id: A-04
+    sample: Q2
+    type: user_listing
+    date: 2026-01-05
+    source: System report GL_USER_ACCESS, report parameters shown
+    facts: {user_count: 44, system_generated: true}
+    text: >-
+      System report GL_USER_ACCESS, run on 2026-01-05 with its parameters shown, lists 44 active
+      GL-Prod user accounts.
+  - id: A-05
+    sample: Q2
+    type: review_signoff
+    date: 2026-01-29
+    source: Signed review workbook, Q2
+    facts: {reviewer_role: Controller, self_review: false, users_reviewed: 44, removals_requested: [U-131]}
+    text: >-
+      The Controller signed off the Q2 review on 2026-01-29 after reviewing 44 accounts, did not
+      review their own access, and requested removal of account U-131.
+  - id: A-06
+    sample: Q2
+    type: removal_ticket
+    date: 2026-02-03
+    source: IT ticket CHG-2314
+    facts: {user: U-131, closed: 2026-02-03}
+    text: IT ticket CHG-2314 removed GL-Prod access for U-131 and was closed on 2026-02-03.
+
+  # ---- Q3: one removal completed late ----
+  - id: A-07
+    sample: Q3
+    type: user_listing
+    date: 2026-04-02
+    source: System report GL_USER_ACCESS, report parameters shown
+    facts: {user_count: 45, system_generated: true}
+    text: >-
+      System report GL_USER_ACCESS, run on 2026-04-02 with its parameters shown, lists 45 active
+      GL-Prod user accounts.
+  - id: A-08
+    sample: Q3
+    type: review_signoff
+    date: 2026-04-10
+    source: Signed review workbook, Q3
+    facts: {reviewer_role: Controller, self_review: false, users_reviewed: 45, removals_requested: [U-140, U-152]}
+    text: >-
+      The Controller signed off the Q3 review on 2026-04-10 after reviewing 45 accounts, did not
+      review their own access, and requested removal of accounts U-140 and U-152.
+  - id: A-09
+    sample: Q3
+    type: removal_ticket
+    date: 2026-04-16
+    source: IT ticket CHG-2391
+    facts: {user: U-140, closed: 2026-04-16}
+    text: IT ticket CHG-2391 removed GL-Prod access for U-140 and was closed on 2026-04-16.
+  - id: A-10
+    sample: Q3
+    type: removal_ticket
+    date: 2026-05-14
+    source: IT ticket CHG-2458
+    facts: {user: U-152, closed: 2026-05-14}
+    text: IT ticket CHG-2458 removed GL-Prod access for U-152 and was closed on 2026-05-14.
+
+  # ---- Q4: population evidence is not reliable ----
+  - id: A-11
+    sample: Q4
+    type: user_listing
+    date: 2026-07-02
+    source: Spreadsheet emailed by IT, no report name or parameters
+    facts: {user_count: 46, system_generated: false}
+    text: >-
+      A spreadsheet emailed by IT on 2026-07-02 lists 46 GL-Prod users, with no report name or
+      parameters showing how it was produced.
+  - id: A-12
+    sample: Q4
+    type: review_signoff
+    date: 2026-07-08
+    source: Signed review workbook, Q4
+    facts: {reviewer_role: Assistant Controller, self_review: false, users_reviewed: 46, removals_requested: []}
+    text: >-
+      The Assistant Controller signed off the Q4 review on 2026-07-08 after reviewing 46 accounts,
+      did not review their own access, and requested no removals.

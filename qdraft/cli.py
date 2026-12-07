@@ -4,6 +4,8 @@
     qdraft eval   --as-of 2026-12-01
     qdraft eval   --as-of 2026-12-01 --drafter chaos      # prove the gate catches bad drafts
     qdraft draft  --drafter claude                        # needs ANTHROPIC_API_KEY and the [llm] extra
+    qdraft audit  --out out/audit                         # same gate, an ITGC user access review test
+    qdraft audit  --drafter chaos                         # prove the audit gate catches bad drafts
 """
 
 from __future__ import annotations
@@ -18,9 +20,12 @@ from .evaluate import score
 from .gate import GatePolicy
 from .models import load_evidence, load_known_answers, load_questions
 from .pipeline import run
-from .report import answers_csv, answers_markdown, scorecard_markdown
+from .report import (answers_csv, answers_markdown, audit_scorecard_markdown, audit_workpaper_markdown,
+                     scorecard_markdown)
 from .retrieve import EvidenceIndex
+from . import audit as audit_mod
 from . import runlog
+from .audit_draft import EXPECTED_CHECK, AuditChaosDrafter, AuditClaudeDrafter, AuditOfflineDrafter
 
 DATA = Path(__file__).resolve().parent.parent / "data"
 
@@ -53,7 +58,14 @@ def main(argv: list[str] | None = None) -> int:
     e = sub.add_parser("eval", help="Score routing and citations against known answers")
     _common(e)
     e.add_argument("--known", default=str(DATA / "known_answers.csv"))
+    a = sub.add_parser("audit", help="Draft and score ITGC test results with the audit gate")
+    a.add_argument("--engagement", default=str(DATA / "audit" / "itgc_user_access_review.yaml"))
+    a.add_argument("--known", default=str(DATA / "audit" / "known_results.csv"))
+    a.add_argument("--drafter", choices=["offline", "claude", "chaos"], default="offline")
+    a.add_argument("--out", default=None, help="Write the draft workpaper and run record here")
     args = parser.parse_args(argv)
+    if args.command == "audit":
+        return _audit(args)
 
     index = EvidenceIndex(load_evidence(args.evidence))
     questions = load_questions(args.questionnaire)
@@ -102,6 +114,48 @@ def main(argv: list[str] | None = None) -> int:
             print(f"  - {fault:15} {status}: {q}")
         return 0 if len(caught) == len(drafter.injected) else 1
     return 0 if card.passed else 1
+
+
+def _audit(args) -> int:
+    engagement, samples, evidence = audit_mod.load_engagement(args.engagement)
+    drafter = {"offline": AuditOfflineDrafter, "claude": AuditClaudeDrafter}.get(args.drafter)
+    drafter = drafter() if drafter else AuditChaosDrafter(AuditOfflineDrafter())
+    results = audit_mod.run(engagement, samples, evidence, drafter)
+    conclusion = audit_mod.control_conclusion(engagement, results)
+    card = audit_mod.score(results, audit_mod.load_known_results(args.known))
+    print(audit_scorecard_markdown(card, drafter.name))
+
+    ok = card.passed
+    if isinstance(drafter, AuditChaosDrafter):
+        by_item = {r.item: r for r in results}
+        caught = [i for i, fault in drafter.injected.items()
+                  if any(x.startswith(EXPECTED_CHECK[fault]) for x in by_item[i].reasons)]
+        print(f"Injected audit drafting errors caught by the matching check: {len(caught)}/{len(drafter.injected)}")
+        for item, fault in drafter.injected.items():
+            status = f"caught by {EXPECTED_CHECK[fault]}" if item in caught else "MISSED"
+            print(f"  - {item}  {fault:14} {status}")
+        ok = ok and len(caught) == len(drafter.injected)
+
+    if args.out:
+        out = Path(args.out)
+        out.mkdir(parents=True, exist_ok=True)
+        (out / "workpaper.md").write_text(audit_workpaper_markdown(engagement, results, conclusion), encoding="utf-8")
+        record = runlog.run_record(
+            scenario="itgc-user-access-review",
+            drafter=drafter,
+            policy={"control_id": engagement.control_id, "period": [str(engagement.period_start), str(engagement.period_end)],
+                    "review_due_days": engagement.review_due_days, "removal_sla_days": engagement.removal_sla_days,
+                    "approved_reviewer_roles": list(engagement.approved_reviewer_roles)},
+            inputs={"engagement": args.engagement, "known_results": args.known},
+            summary={"items": card.total, "drafted": card.drafted, "missed_exceptions": card.missed_exceptions,
+                     "control_conclusion": conclusion},
+            items=[{"id": r.item, "route": r.route, "reasons": r.reasons, "reperformance": r.finding.outcome,
+                    "basis": r.finding.basis, "citations": list(r.draft.citations), "draft": r.draft.text}
+                   for r in results],
+        )
+        runlog.write(record, out / "run-record.json")
+        print(f"Wrote {out / 'workpaper.md'} and {out / 'run-record.json'}")
+    return 0 if ok else 1
 
 
 if __name__ == "__main__":

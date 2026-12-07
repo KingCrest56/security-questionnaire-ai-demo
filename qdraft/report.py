@@ -90,3 +90,57 @@ def scorecard_markdown(card: Scorecard, drafter: str) -> str:
         *class_table(card.routed_by_class, len(card.routed_reasons)),
         "",
     ])
+
+
+# ---------------------------------------------------------------------------
+# Audit scenario
+
+
+def audit_workpaper_markdown(engagement, results, conclusion: str) -> str:
+    """A draft workpaper: what can go in for reviewer sign-off, and what the auditor must take."""
+    drafted = [r for r in results if r.route == "draft"]
+    routed = [r for r in results if r.route == "auditor"]
+    lines = [
+        f"# Draft workpaper: {engagement.control_id} user access review",
+        "",
+        f"**Client:** {engagement.client}  ",
+        f"**Application:** {engagement.application}  ",
+        f"**Period:** {engagement.period_start} to {engagement.period_end}  ",
+        f"**Control:** {engagement.control}",
+        "",
+        f"{len(drafted)} of {len(results)} test results drafted for reviewer sign-off; {len(routed)} routed to the auditor.",
+        "",
+        "## Drafted for reviewer sign-off",
+        "",
+        "| Item | Test | Draft result |",
+        "|---|---|---|",
+    ]
+    for r in drafted:
+        lines.append(f"| {r.item} | {r.attribute.name} | {r.draft.text} |")
+    lines += ["", "## Routed to the auditor", "", "| Item | Test | Why | Draft, for context |", "|---|---|---|---|"]
+    for r in routed:
+        lines.append(f"| {r.item} | {r.attribute.name} | {'<br>'.join(_labelled(x) for x in r.reasons)} | {r.draft.text} |")
+    lines += ["", "## Conclusion on the control", "", f"- {_labelled(conclusion)}", ""]
+    return "\n".join(lines)
+
+
+def audit_scorecard_markdown(card, drafter: str) -> str:
+    def ids(xs):
+        return ", ".join(xs) if xs else "none"
+
+    return "\n".join([
+        f"### Audit evaluation: `{drafter}`", "",
+        "| Metric | Result |", "|---|---|",
+        f"| Test results (4 quarterly samples x 4 attributes) | {card.total} |",
+        f"| Correct outcome (clear, exception or evidence gap) | {card.correct}/{card.total} |",
+        f"| Drafted for reviewer sign-off | {card.drafted}/{card.total} |",
+        f"| **Missed exceptions (target 0)** | **{len(card.missed_exceptions)}** ({ids(card.missed_exceptions)}) |",
+        f"| **Conclusions without reliable evidence (target 0)** | **{len(card.unsupported_conclusions)}** "
+        f"({ids(card.unsupported_conclusions)}) |",
+        f"| Exceptions flagged to the auditor | {len(card.exceptions_flagged)}/{card.exceptions_total} |",
+        f"| Sent to the auditor unnecessarily | {len(card.false_alarms)} ({ids(card.false_alarms)}) |",
+        f"| Result | {'PASS' if card.passed else 'FAIL'} |",
+        "",
+        *class_table(card.routed_by_class, len(card.routed_reasons)),
+        "",
+    ])

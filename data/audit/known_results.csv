@@ -1,0 +1,17 @@
+item,expected,why
+Q1-A1,pass,Signed off 2025-10-09; due 2025-10-15
+Q1-A2,pass,Controller; no self-review
+Q1-A3,pass,42 of 42 accounts from a system-generated listing
+Q1-A4,pass,U-118 removed 5 days after the review
+Q2-A1,exception,Signed off 2026-01-29; due 2026-01-15 (14 days late)
+Q2-A2,pass,Controller; no self-review
+Q2-A3,pass,44 of 44 accounts from a system-generated listing
+Q2-A4,pass,U-131 removed 5 days after the review
+Q3-A1,pass,Signed off 2026-04-10; due 2026-04-15
+Q3-A2,pass,Controller; no self-review
+Q3-A3,pass,45 of 45 accounts from a system-generated listing
+Q3-A4,exception,U-152 removed 34 days after the review; limit is 14
+Q4-A1,pass,Signed off 2026-07-08; due 2026-07-15
+Q4-A2,pass,Assistant Controller; no self-review
+Q4-A3,insufficient,Listing is a spreadsheet with no report parameters; request the system report
+Q4-A4,pass,No removals requested
