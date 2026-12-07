@@ -155,7 +155,11 @@ def test_claude_audit_drafter_sees_only_this_samples_evidence_and_a_cleared_exce
 def test_cli_audit_writes_workpaper_and_run_record(tmp_path):
     assert main(["audit", "--out", str(tmp_path)]) == 0
     assert main(["audit", "--drafter", "chaos"]) == 0
-    assert (tmp_path / "workpaper.md").read_text().startswith("# Draft workpaper: ITGC-AC-03")
+    workpaper = (tmp_path / "workpaper.md").read_text()
+    assert workpaper.startswith("# Draft workpaper: ITGC-AC-03")
+    for section in ("## Objective", "## Procedures", "## Results", "## Conclusion on the control", "## Sign-off"):
+        assert section in workpaper
+    assert "| Reviewed by | | |" in workpaper
     record = json.loads((tmp_path / "run-record.json").read_text())
     assert record["scenario"] == "itgc-user-access-review"
     assert record["summary"]["missed_exceptions"] == []

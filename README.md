@@ -124,7 +124,7 @@ What went to the auditor, and why ([full draft workpaper](docs/sample-output/aud
 |---|---|---|
 | Q2: review on time | Signed off 2026-01-29, 14 days after the 2026-01-15 due date | judgment: the auditor evaluates the exception |
 | Q3: removals on time | U-152 removed 34 days after the review; the limit is 14 | judgment: the auditor evaluates the exception |
-| Q4: complete population | The user listing is a spreadsheet with no report parameters, so completeness cannot be relied on | process: request the system report |
+| Q4: complete population | The user listing is a spreadsheet with no report parameters, so its completeness as information produced by the entity (IPE) cannot be relied on | process: request the system report |
 | The control overall | Concluding on the control is always the auditor's call | judgment |
 
 The drafter never decides whether an exception is a deficiency, or how severe it is. A draft that tries is flagged `JUDGMENT_OVERREACH`.

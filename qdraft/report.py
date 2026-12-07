@@ -97,30 +97,74 @@ def scorecard_markdown(card: Scorecard, drafter: str) -> str:
 
 
 def audit_workpaper_markdown(engagement, results, conclusion: str) -> str:
-    """A draft workpaper: what can go in for reviewer sign-off, and what the auditor must take."""
+    """A draft workpaper: objective, procedures, results, the conclusion left to the auditor, and sign-off."""
+    from .audit import attribute_tests
+
     drafted = [r for r in results if r.route == "draft"]
     routed = [r for r in results if r.route == "auditor"]
+    samples = sorted({r.sample.id for r in results})
+    drafter = results[0].draft.drafter if results else ""
     lines = [
         f"# Draft workpaper: {engagement.control_id} user access review",
+        "",
+        "> Synthetic demo data for a fictional company. Prepared by an AI drafter and checked by the qdraft gate; "
+        "nothing here is final until a reviewer signs off.",
         "",
         f"**Client:** {engagement.client}  ",
         f"**Application:** {engagement.application}  ",
         f"**Period:** {engagement.period_start} to {engagement.period_end}  ",
         f"**Control:** {engagement.control}",
         "",
+        "## Objective",
+        "",
+        f"Determine whether {engagement.control_id} operated effectively throughout the period.",
+        "",
+        "## Procedures",
+        "",
+        f"- **Population and samples.** The control operates quarterly. All {len(samples)} quarterly reviews in the "
+        f"period were tested ({', '.join(samples)}).",
+        "- **Attributes.** Each review was tested against the four attributes below, using the client's evidence. "
+        "Days are calendar days.",
+        "- **Information produced by the entity (IPE).** The user listing is relied on only if it is system-generated, "
+        "with report parameters, and produced between quarter end and the review.",
+        "- **Re-performance.** The gate re-performed every attribute from the evidence and compared its result with "
+        "the drafted conclusion before anything was placed in this workpaper.",
+        "",
+        "| Attribute | Test |",
+        "|---|---|",
+    ]
+    for aid, name, test in attribute_tests(engagement):
+        lines.append(f"| {aid}: {name} | {test} |")
+    lines += [
+        "",
+        "## Results",
+        "",
         f"{len(drafted)} of {len(results)} test results drafted for reviewer sign-off; {len(routed)} routed to the auditor.",
         "",
-        "## Drafted for reviewer sign-off",
+        "### Drafted for reviewer sign-off",
         "",
         "| Item | Test | Draft result |",
         "|---|---|---|",
     ]
     for r in drafted:
         lines.append(f"| {r.item} | {r.attribute.name} | {r.draft.text} |")
-    lines += ["", "## Routed to the auditor", "", "| Item | Test | Why | Draft, for context |", "|---|---|---|---|"]
+    lines += ["", "### Routed to the auditor", "", "| Item | Test | Why | Draft, for context |", "|---|---|---|---|"]
     for r in routed:
         lines.append(f"| {r.item} | {r.attribute.name} | {'<br>'.join(_labelled(x) for x in r.reasons)} | {r.draft.text} |")
-    lines += ["", "## Conclusion on the control", "", f"- {_labelled(conclusion)}", ""]
+    lines += [
+        "",
+        "## Conclusion on the control",
+        "",
+        f"- {_labelled(conclusion)}",
+        "",
+        "## Sign-off",
+        "",
+        "| Role | Name | Date |",
+        "|---|---|---|",
+        f"| Prepared by | qdraft ({drafter}) | |",
+        "| Reviewed by | | |",
+        "",
+    ]
     return "\n".join(lines)
 
 

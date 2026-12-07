@@ -177,8 +177,9 @@ def reperform_population(sample: Sample, ev: list[AuditEvidence], eng: Engagemen
         return Finding("insufficient", "the user listing or the signed review is missing")
     ids = (listing.id, signoff.id)
     if not listing.facts.get("system_generated"):
-        return Finding("insufficient", f"{listing.id} is not system-generated, so completeness cannot be relied on; "
-                                        "request the system report with its parameters", ids)
+        return Finding("insufficient", f"{listing.id} is not system-generated, so the completeness of this information "
+                                        "produced by the entity (IPE) cannot be relied on; request the system report "
+                                        "with its parameters", ids)
     if not (sample.quarter_end <= listing.date <= signoff.date):
         return Finding("insufficient", f"{listing.id} was produced on {listing.date}, outside the window from quarter "
                                         f"end {sample.quarter_end} to the review on {signoff.date}", ids)
@@ -234,6 +235,19 @@ ATTRIBUTES = (
               lambda s, e: f"Every account flagged for removal must be removed within {e.removal_sla_days} days of "
                            "the review.", reperform_removals),
 )
+
+
+def attribute_tests(eng: Engagement) -> list[tuple[str, str, str]]:
+    """The test for each attribute, stated once for the workpaper's procedures section."""
+    return [
+        ("A1", "Review completed on time", f"Signed off within {eng.review_due_days} days of quarter end."),
+        ("A2", "Appropriate reviewer", f"Performed by the {' or '.join(eng.approved_reviewer_roles)}, with no "
+                                       "self-review."),
+        ("A3", "Complete, system-generated population", "Every account on a system-generated listing, produced "
+                                                        "between quarter end and the review, was reviewed."),
+        ("A4", "Flagged access removed on time", f"Each account flagged for removal was removed within "
+                                                 f"{eng.removal_sla_days} days of the review."),
+    ]
 
 
 # ---------------------------------------------------------------------------

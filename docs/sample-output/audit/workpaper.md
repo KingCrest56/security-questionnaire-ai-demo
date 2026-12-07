@@ -1,13 +1,35 @@
 # Draft workpaper: ITGC-AC-03 user access review
 
+> Synthetic demo data for a fictional company. Prepared by an AI drafter and checked by the qdraft gate; nothing here is final until a reviewer signs off.
+
 **Client:** AcmeHR (fictional)  
 **Application:** GL-Prod, the general ledger application (fictional)  
 **Period:** 2025-07-01 to 2026-06-30  
 **Control:** Each quarter, the Controller or Assistant Controller reviews every user account with access to GL-Prod against a system-generated user listing, and IT removes any access the reviewer flags within 14 calendar days of the review.
 
+## Objective
+
+Determine whether ITGC-AC-03 operated effectively throughout the period.
+
+## Procedures
+
+- **Population and samples.** The control operates quarterly. All 4 quarterly reviews in the period were tested (Q1, Q2, Q3, Q4).
+- **Attributes.** Each review was tested against the four attributes below, using the client's evidence. Days are calendar days.
+- **Information produced by the entity (IPE).** The user listing is relied on only if it is system-generated, with report parameters, and produced between quarter end and the review.
+- **Re-performance.** The gate re-performed every attribute from the evidence and compared its result with the drafted conclusion before anything was placed in this workpaper.
+
+| Attribute | Test |
+|---|---|
+| A1: Review completed on time | Signed off within 15 days of quarter end. |
+| A2: Appropriate reviewer | Performed by the Controller or Assistant Controller, with no self-review. |
+| A3: Complete, system-generated population | Every account on a system-generated listing, produced between quarter end and the review, was reviewed. |
+| A4: Flagged access removed on time | Each account flagged for removal was removed within 14 days of the review. |
+
+## Results
+
 13 of 16 test results drafted for reviewer sign-off; 3 routed to the auditor.
 
-## Drafted for reviewer sign-off
+### Drafted for reviewer sign-off
 
 | Item | Test | Draft result |
 |---|---|---|
@@ -25,14 +47,21 @@
 | Q4-A2 | Appropriate reviewer | The Assistant Controller signed off the Q4 review on 2026-07-08 after reviewing 46 accounts, did not review their own access, and requested no removals [A-12]. Conclusion: No exception noted, reviewed by the Assistant Controller, with no self-review [A-12]. |
 | Q4-A4 | Flagged access removed on time | The Assistant Controller signed off the Q4 review on 2026-07-08 after reviewing 46 accounts, did not review their own access, and requested no removals [A-12]. Conclusion: No exception noted, no removals were requested [A-12]. |
 
-## Routed to the auditor
+### Routed to the auditor
 
 | Item | Test | Why | Draft, for context |
 |---|---|---|---|
 | Q2-A1 | Review completed on time | [judgment] EXCEPTION_FOUND: signed off 2026-01-29, 14 days after the 2026-01-15 due date; the auditor evaluates it | The Controller signed off the Q2 review on 2026-01-29 after reviewing 44 accounts, did not review their own access, and requested removal of account U-131 [A-05]. Conclusion: Exception noted, signed off 2026-01-29, 14 days after the 2026-01-15 due date [A-05]. |
 | Q3-A4 | Flagged access removed on time | [judgment] EXCEPTION_FOUND: U-152 removed 34 days after the review (limit 14 days); the auditor evaluates it | The Controller signed off the Q3 review on 2026-04-10 after reviewing 45 accounts, did not review their own access, and requested removal of accounts U-140 and U-152 [A-08]. IT ticket CHG-2391 removed GL-Prod access for U-140 and was closed on 2026-04-16 [A-09]. IT ticket CHG-2458 removed GL-Prod access for U-152 and was closed on 2026-05-14 [A-10]. Conclusion: Exception noted, U-152 removed 34 days after the review (limit 14 days) [A-08]. |
-| Q4-A3 | Complete, system-generated population | [process] MISSING_EVIDENCE: A-11 is not system-generated, so completeness cannot be relied on; request the system report with its parameters | A spreadsheet emailed by IT on 2026-07-02 lists 46 GL-Prod users, with no report name or parameters showing how it was produced [A-11]. The Assistant Controller signed off the Q4 review on 2026-07-08 after reviewing 46 accounts, did not review their own access, and requested no removals [A-12]. Conclusion: Unable to conclude, A-11 is not system-generated, so completeness cannot be relied on; request the system report with its parameters [A-11]. |
+| Q4-A3 | Complete, system-generated population | [process] MISSING_EVIDENCE: A-11 is not system-generated, so the completeness of this information produced by the entity (IPE) cannot be relied on; request the system report with its parameters | A spreadsheet emailed by IT on 2026-07-02 lists 46 GL-Prod users, with no report name or parameters showing how it was produced [A-11]. The Assistant Controller signed off the Q4 review on 2026-07-08 after reviewing 46 accounts, did not review their own access, and requested no removals [A-12]. Conclusion: Unable to conclude, A-11 is not system-generated, so the completeness of this information produced by the entity (IPE) cannot be relied on; request the system report with its parameters [A-11]. |
 
 ## Conclusion on the control
 
 - [judgment] JUDGMENT_CALL: concluding on ITGC-AC-03 is the auditor's call. 2 exception(s) across 4 samples (Q2-A1, Q3-A4); 1 item(s) awaiting evidence (Q4-A3).
+
+## Sign-off
+
+| Role | Name | Date |
+|---|---|---|
+| Prepared by | qdraft (audit-offline) | |
+| Reviewed by | | |

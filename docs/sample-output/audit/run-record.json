@@ -1,6 +1,6 @@
 {
   "schema": "qdraft.run-record/1",
-  "generated_at": "2026-12-07T21:37:00+00:00",
+  "generated_at": "2026-12-07T22:29:04+00:00",
   "qdraft_version": "0.2.0",
   "scenario": "itgc-user-access-review",
   "drafter": {
@@ -225,15 +225,15 @@
       "id": "Q4-A3",
       "route": "auditor",
       "reasons": [
-        "MISSING_EVIDENCE: A-11 is not system-generated, so completeness cannot be relied on; request the system report with its parameters"
+        "MISSING_EVIDENCE: A-11 is not system-generated, so the completeness of this information produced by the entity (IPE) cannot be relied on; request the system report with its parameters"
       ],
       "reperformance": "insufficient",
-      "basis": "A-11 is not system-generated, so completeness cannot be relied on; request the system report with its parameters",
+      "basis": "A-11 is not system-generated, so the completeness of this information produced by the entity (IPE) cannot be relied on; request the system report with its parameters",
       "citations": [
         "A-11",
         "A-12"
       ],
-      "draft": "A spreadsheet emailed by IT on 2026-07-02 lists 46 GL-Prod users, with no report name or parameters showing how it was produced [A-11]. The Assistant Controller signed off the Q4 review on 2026-07-08 after reviewing 46 accounts, did not review their own access, and requested no removals [A-12]. Conclusion: Unable to conclude, A-11 is not system-generated, so completeness cannot be relied on; request the system report with its parameters [A-11].",
+      "draft": "A spreadsheet emailed by IT on 2026-07-02 lists 46 GL-Prod users, with no report name or parameters showing how it was produced [A-11]. The Assistant Controller signed off the Q4 review on 2026-07-08 after reviewing 46 accounts, did not review their own access, and requested no removals [A-12]. Conclusion: Unable to conclude, A-11 is not system-generated, so the completeness of this information produced by the entity (IPE) cannot be relied on; request the system report with its parameters [A-11].",
       "failure_class": [
         "process"
       ]
