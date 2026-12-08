@@ -103,6 +103,7 @@ def main(argv: list[str] | None = None) -> int:
                 "citations": list(r.draft.citations) if r.draft else [],
                 "evidence_retrieved": list(r.evidence_ids),
                 "draft": r.draft.text if r.draft else "",
+                **({"stop_reason": r.draft.stop_reason} if r.draft and r.draft.stop_reason else {}),
             } for r in results],
         )
         runlog.write(record, out / "run-record.json")
@@ -163,7 +164,8 @@ def _audit(args) -> int:
             summary={"items": card.total, "drafted": card.drafted, "missed_exceptions": card.missed_exceptions,
                      "control_conclusion": conclusion},
             items=[{"id": r.item, "route": r.route, "reasons": r.reasons, "reperformance": r.finding.outcome,
-                    "basis": r.finding.basis, "citations": list(r.draft.citations), "draft": r.draft.text}
+                    "basis": r.finding.basis, "citations": list(r.draft.citations), "draft": r.draft.text,
+                    **({"stop_reason": r.draft.stop_reason} if r.draft.stop_reason else {})}
                    for r in results],
         )
         runlog.write(record, out / "run-record.json")

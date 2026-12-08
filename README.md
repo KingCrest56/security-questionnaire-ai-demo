@@ -151,7 +151,7 @@ qdraft draft --as-of 2026-12-01 --out out/         # answer pack, answers.csv wi
 qdraft audit --out out/audit --preparer "Your Name" --prepared-on 2026-12-07   # draft workpaper, run record, blank reviewer log
 qdraft audit --drafter chaos                       # prove the audit gate catches injected errors
 qdraft review --run out/audit/run-record.json --log out/audit/reviewer-log.csv   # after a reviewer fills in the log
-pytest -q                                          # 68 tests
+pytest -q                                          # 72 tests
 ```
 
 ### Run the audit with a real model, in one click
@@ -169,6 +169,7 @@ Or on your own machine:
 pip install -e ".[llm]"
 export ANTHROPIC_API_KEY=...            # use an account whose data terms you have approved
 export QDRAFT_MODEL=claude-sonnet-5-5   # optional; any current Claude model ID
+export QDRAFT_MAX_TOKENS=4096           # optional; thinking counts toward it, so leave room
 qdraft audit --drafter claude --out out/audit-claude   # the audit test, drafted by the model
 qdraft draft --drafter claude --as-of 2026-12-01       # the questionnaire, drafted by the model
 ```

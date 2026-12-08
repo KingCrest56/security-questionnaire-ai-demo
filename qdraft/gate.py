@@ -46,6 +46,9 @@ def check(question: str, hits: list[Hit], draft: Draft, policy: GatePolicy) -> l
 
     if not hits:
         return ["NO_EVIDENCE: nothing in the approved library supports an answer"] + sensitive_reasons(question)
+    if draft.stop_reason == "max_tokens":
+        # A cut-off draft says nothing about the evidence; do not let it pass as "insufficient evidence".
+        return ["TRUNCATED_DRAFT: the model reached its max_tokens output limit before finishing (thinking counts toward the limit); raise QDRAFT_MAX_TOKENS and re-run"] + sensitive_reasons(question)
     if draft.insufficient or not draft.text.strip():
         return ["NO_EVIDENCE: drafter found the evidence insufficient"] + sensitive_reasons(question)
 

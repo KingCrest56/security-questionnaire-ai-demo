@@ -17,6 +17,10 @@ on:
         description: Name for the workpaper's "Prepared by" line
         required: true
         default: Frank Akah
+      max_tokens:
+        description: Output limit per draft. Thinking counts toward it, so leave room.
+        required: true
+        default: "4096"
 
 permissions:
   contents: write
@@ -27,6 +31,7 @@ jobs:
     env:
       OUT: docs/sample-output/audit-claude
       QDRAFT_MODEL: ${{ inputs.model }}
+      QDRAFT_MAX_TOKENS: ${{ inputs.max_tokens }}
       PREPARER: ${{ inputs.preparer }}
     steps:
       - uses: actions/checkout@v4
@@ -41,6 +46,10 @@ jobs:
           fi
           if ! printf '%s' "$QDRAFT_MODEL" | grep -Eq '^[a-z0-9][a-z0-9.-]*$'; then
             echo "::error::Model names use lowercase letters, digits, dots and hyphens, e.g. claude-sonnet-5-5."
+            exit 1
+          fi
+          if ! printf '%s' "$QDRAFT_MAX_TOKENS" | grep -Eq '^[0-9]{3,6}$'; then
+            echo "::error::max_tokens must be a whole number, e.g. 4096."
             exit 1
           fi
 

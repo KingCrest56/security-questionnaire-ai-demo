@@ -27,6 +27,7 @@ REASON_CLASS = {
     "CONCLUSION_CONFLICT": MODEL,
     "NO_CONCLUSION": MODEL,
     "JUDGMENT_OVERREACH": MODEL,  # the draft made a severity or materiality call it should leave to a person
+    "TRUNCATED_DRAFT": MODEL,  # the model ran out of output budget; a configuration fix, not an evidence gap
     # Evidence gaps: nothing to draft from, or nothing reliable.
     "NO_EVIDENCE": PROCESS,
     "STALE_EVIDENCE": PROCESS,

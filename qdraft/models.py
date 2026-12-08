@@ -51,6 +51,7 @@ class Draft:
     drafter: str
     citations: tuple[str, ...] = ()
     insufficient: bool = False
+    stop_reason: str | None = None  # from a model API; "max_tokens" means the draft was cut off
 
 
 @dataclass

@@ -16,6 +16,7 @@ GAP_GUIDANCE = {
     "STALE_EVIDENCE": "Evidence is past its review date. Refresh it before reusing the answer.",
     "UNKNOWN_CITATION": "Draft cited evidence it was not given. Treat as a model error; answer manually.",
     "UNCITED_CLAIM": "Draft made a claim with no evidence behind it. Answer manually.",
+    "TRUNCATED_DRAFT": "The model ran out of output budget before finishing. Raise QDRAFT_MAX_TOKENS and re-run.",
     "OVERCLAIM": "Draft used absolute language the evidence does not support. Answer manually.",
 }
 

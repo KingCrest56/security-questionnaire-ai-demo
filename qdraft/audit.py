@@ -87,6 +87,7 @@ class AuditDraft:
     text: str
     drafter: str
     citations: tuple[str, ...] = ()
+    stop_reason: str | None = None  # from a model API; "max_tokens" means the draft was cut off
 
 
 @dataclass
@@ -259,6 +260,8 @@ def check(attribute: Attribute, finding: Finding, draft: AuditDraft, provided: s
     reasons: list[str] = []
     text = draft.text.strip()
 
+    if draft.stop_reason == "max_tokens":
+        reasons.append("TRUNCATED_DRAFT: the model reached its max_tokens output limit before finishing (thinking counts toward the limit); raise QDRAFT_MAX_TOKENS and re-run")
     unknown = [c for c in draft.citations if c not in provided]
     if unknown:
         reasons.append(f"UNKNOWN_CITATION: cites {', '.join(unknown)}, which was not provided for this sample")
