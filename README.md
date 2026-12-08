@@ -148,9 +148,9 @@ pip install -e ".[dev]"
 qdraft eval  --as-of 2026-12-01                    # scorecard against known answers
 qdraft eval  --as-of 2026-12-01 --drafter chaos    # prove the gate catches injected errors
 qdraft draft --as-of 2026-12-01 --out out/         # answer pack, answers.csv with reviewer columns, run record
-qdraft audit --out out/audit                       # audit scenario: draft workpaper and run record
+qdraft audit --out out/audit --preparer "Your Name" --prepared-on 2026-12-07   # draft workpaper and run record
 qdraft audit --drafter chaos                       # prove the audit gate catches injected errors
-pytest -q                                          # 53 tests
+pytest -q                                          # 55 tests
 ```
 
 With Claude as the drafter:

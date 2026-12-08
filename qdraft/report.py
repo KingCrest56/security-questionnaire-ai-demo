@@ -96,7 +96,7 @@ def scorecard_markdown(card: Scorecard, drafter: str) -> str:
 # Audit scenario
 
 
-def audit_workpaper_markdown(engagement, results, conclusion: str) -> str:
+def audit_workpaper_markdown(engagement, results, conclusion: str, preparer: str = "", prepared_on: str = "") -> str:
     """A draft workpaper: objective, procedures, results, the conclusion left to the auditor, and sign-off."""
     from .audit import attribute_tests
 
@@ -161,7 +161,8 @@ def audit_workpaper_markdown(engagement, results, conclusion: str) -> str:
         "",
         "| Role | Name | Date |",
         "|---|---|---|",
-        f"| Prepared by | qdraft ({drafter}) | |",
+        f"| Prepared by | {preparer + ' (drafted with qdraft, ' + drafter + ')' if preparer else 'qdraft (' + drafter + ')'} "
+        f"| {prepared_on} |",
         "| Reviewed by | | |",
         "",
     ]

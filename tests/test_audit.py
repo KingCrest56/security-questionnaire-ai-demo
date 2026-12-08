@@ -164,3 +164,15 @@ def test_cli_audit_writes_workpaper_and_run_record(tmp_path):
     assert record["scenario"] == "itgc-user-access-review"
     assert record["summary"]["missed_exceptions"] == []
     assert len(record["items"]) == 16
+
+
+def test_sign_off_names_the_preparer_with_an_unambiguous_date(tmp_path):
+    assert main(["audit", "--out", str(tmp_path), "--preparer", "Frank Akah", "--prepared-on", "2026-12-07"]) == 0
+    workpaper = (tmp_path / "workpaper.md").read_text()
+    assert "| Prepared by | Frank Akah (drafted with qdraft, audit-offline) | 2026-12-07 |" in workpaper
+    assert "| Reviewed by | | |" in workpaper
+
+
+def test_prepared_on_must_be_an_iso_date():
+    with pytest.raises(SystemExit):
+        main(["audit", "--prepared-on", "07/12/2026"])
