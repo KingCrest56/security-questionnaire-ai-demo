@@ -148,23 +148,44 @@ pip install -e ".[dev]"
 qdraft eval  --as-of 2026-12-01                    # scorecard against known answers
 qdraft eval  --as-of 2026-12-01 --drafter chaos    # prove the gate catches injected errors
 qdraft draft --as-of 2026-12-01 --out out/         # answer pack, answers.csv with reviewer columns, run record
-qdraft audit --out out/audit --preparer "Your Name" --prepared-on 2026-12-07   # draft workpaper and run record
+qdraft audit --out out/audit --preparer "Your Name" --prepared-on 2026-12-07   # draft workpaper, run record, blank reviewer log
 qdraft audit --drafter chaos                       # prove the audit gate catches injected errors
-pytest -q                                          # 55 tests
+qdraft review --run out/audit/run-record.json --log out/audit/reviewer-log.csv   # after a reviewer fills in the log
+pytest -q                                          # 68 tests
 ```
 
-With Claude as the drafter:
+### Run the audit with a real model, in one click
+
+The sample results above use the offline drafter, so anyone can reproduce them without an API key. To see what a real model does with the same evidence:
+
+1. Once: in the repository's **Settings > Secrets and variables > Actions**, add a secret named `ANTHROPIC_API_KEY`.
+2. Each time: **Actions > Real model run > Run workflow** (or `gh workflow run real-model-run.yml`).
+
+The [workflow](.github/workflows/real-model-run.yml) drafts all 16 test results with Claude (16 short requests), runs them through the same gate and evaluation, shows the scorecard on the run page, and pushes the workpaper, scorecard, run record and blank reviewer log to a new branch under `docs/sample-output/audit-claude/`. Nothing is published until you open the pull request, read the results and merge. The run fails if the gate lets a missed exception or an unsupported conclusion through.
+
+Or on your own machine:
 
 ```bash
 pip install -e ".[llm]"
 export ANTHROPIC_API_KEY=...            # use an account whose data terms you have approved
 export QDRAFT_MODEL=claude-sonnet-5-5   # optional; any current Claude model ID
-qdraft draft --drafter claude --as-of 2026-12-01
+qdraft audit --drafter claude --out out/audit-claude   # the audit test, drafted by the model
+qdraft draft --drafter claude --as-of 2026-12-01       # the questionnaire, drafted by the model
 ```
 
-The same gate and evaluation apply whichever drafter you use, and `qdraft audit --drafter claude` works the same way. The Claude paths are tested in CI with a stub client, including a model that invents an uncited commitment and a model that clears an audit exception. The gate catches both.
+The same gate and evaluation apply whichever drafter you use. The Claude paths are tested in CI with a stub client, including a model that invents an uncited commitment and a model that clears an audit exception. The gate catches both.
 
 Every `draft` and `audit --out` run writes `run-record.json`: the drafter, model and a fingerprint of the prompt, fingerprints of the inputs, the thresholds, and every routing decision with its reason. A reviewer can reproduce any answer months later ([sample](docs/sample-output/audit/run-record.json)).
+
+### Reviewer log: what the gate cannot measure
+
+The gate makes a weak model safe, not fast. In the chaos run it caught all nine planted errors, and it also sent seven otherwise-clear items to the auditor because their drafts had been corrupted. Safe, but each one is review work. So the time a tool saves has to be measured from what reviewers actually do:
+
+- `qdraft audit --out` writes a blank [`reviewer-log.csv`](docs/sample-output/audit/reviewer-log.csv), one row per test result. The questionnaire's `answers.csv` has the same columns.
+- The reviewer records `accept`, `edit` or `reject`, what changed, their name, the date and the minutes it took.
+- `qdraft review` refuses a log it cannot rely on (an unknown item, a missing date, an edit with no description), then adds the decisions to the run record and reports reviewer minutes, edits and rejections, the days from run to sign-off, and every draft the reviewer had to change after it passed the gate. Each of those is a candidate test case.
+
+The published samples ship with the log blank. Nothing in this repository estimates reviewer time; those numbers come from a real reviewer or not at all.
 
 ## Design choices
 
@@ -193,6 +214,7 @@ The demo is deliberately small. In production, I would extend it this way:
 - Questionnaire wording is original and written in the style of SIG and CAIQ questions. No proprietary question sets are reproduced.
 - In the audit scenario, the structured facts the gate re-performs from are given. In practice they would be extracted from PDFs and spreadsheets, and that extraction needs its own known-answer set. Days are calendar days.
 - The audit scenario tests one control with four samples. It shows the method, not a full engagement.
+- The main sample outputs use the deterministic offline drafter so they can be reproduced exactly. Real-model results go in `docs/sample-output/audit-claude/` and are published only after review.
 
 ## How this was built
 

@@ -5,4 +5,4 @@ Two scenarios: customer security questionnaires, and ITGC test results for an au
 AI drafts, evidence decides, and a person signs off.
 """
 
-__version__ = "0.2.1"
+__version__ = "0.2.2"
