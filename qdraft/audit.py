@@ -23,7 +23,7 @@ from typing import Callable
 
 import yaml
 
-from .draft import SENTENCE_SPLIT
+from .draft import claim_sentences
 from .taxonomy import class_counts
 
 CITATION = re.compile(r"\[(A-\d+)\]")
@@ -169,7 +169,15 @@ def reperform_reviewer(sample: Sample, ev: list[AuditEvidence], eng: Engagement)
         return Finding("exception", f"reviewed by {role}, not an approved reviewer", (signoff.id,))
     if self_review:
         return Finding("exception", f"the {role} reviewed their own access", (signoff.id,))
-    return Finding("pass", f"reviewed by the {role}, with no self-review", (signoff.id,))
+    # No self-review is only half the test: someone else must have reviewed the reviewer's own account.
+    other = signoff.facts.get("own_access_reviewed_by")
+    if not other:
+        return Finding("insufficient", f"the evidence does not show who reviewed the {role}'s own access",
+                       (signoff.id,))
+    if other == role:
+        return Finding("exception", f"the {role} reviewed their own access", (signoff.id,))
+    return Finding("pass", f"reviewed by the {role}, with the {role}'s own access reviewed by the {other}",
+                   (signoff.id,))
 
 
 def reperform_population(sample: Sample, ev: list[AuditEvidence], eng: Engagement) -> Finding:
@@ -227,8 +235,8 @@ ATTRIBUTES = (
               lambda s, e: f"The review must be signed off by {_due(s, e)}, {e.review_due_days} days after the "
                            f"quarter ended on {s.quarter_end}.", reperform_timely),
     Attribute("A2", "Appropriate reviewer", ("review_signoff",),
-              lambda s, e: f"The reviewer must be one of: {', '.join(e.approved_reviewer_roles)}, and must not review "
-                           "their own access.", reperform_reviewer),
+              lambda s, e: f"The reviewer must be one of: {', '.join(e.approved_reviewer_roles)}, must not review "
+                           "their own access, and someone else must review it.", reperform_reviewer),
     Attribute("A3", "Complete, system-generated population", ("user_listing", "review_signoff"),
               lambda s, e: "Every account on a system-generated user listing, produced between quarter end and the "
                            "review, must have been reviewed.", reperform_population),
@@ -265,8 +273,8 @@ def check(attribute: Attribute, finding: Finding, draft: AuditDraft, provided: s
     unknown = [c for c in draft.citations if c not in provided]
     if unknown:
         reasons.append(f"UNKNOWN_CITATION: cites {', '.join(unknown)}, which was not provided for this sample")
-    for sentence in SENTENCE_SPLIT.split(text):
-        if sentence and not CITATION.search(sentence):
+    for sentence in claim_sentences(text):
+        if not CITATION.search(sentence):
             reasons.append(f'UNCITED_CLAIM: "{sentence[:80]}"')
     judgment = sorted({m.group(0).lower() for m in JUDGMENT_LANGUAGE.finditer(text)})
     if judgment:

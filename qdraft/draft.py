@@ -18,6 +18,9 @@ from .retrieve import Hit, tokenize
 
 CITATION = re.compile(r"\[(E-\d+)\]")
 SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+")
+# "...deadline. [A-02] The workbook..." cites the sentence before it. Move such citations inside
+# the full stop before splitting, so a citation placed after the punctuation still counts.
+TRAILING_CITATIONS = re.compile(r"([.!?])((?:\s*\[[A-Z]-\d+\])+)")
 
 SYSTEM_PROMPT = """You draft answers to customer security questionnaires for {company}.
 Rules:
@@ -26,6 +29,12 @@ Rules:
 - Do not add commitments, numbers, timeframes or scope that the evidence does not state.
 - If the evidence does not answer the question, reply with exactly: INSUFFICIENT_EVIDENCE
 - Plain, customer-facing English. At most three sentences."""
+
+
+def claim_sentences(text: str) -> list[str]:
+    """Split a draft into sentences for the citation check, keeping trailing citations attached."""
+    moved = TRAILING_CITATIONS.sub(lambda m: m.group(2) + m.group(1), text.strip())
+    return [s for s in SENTENCE_SPLIT.split(moved) if s]
 
 
 def cite_sentences(text: str, evidence_id: str) -> str:

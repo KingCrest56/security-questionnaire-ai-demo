@@ -151,7 +151,7 @@ qdraft draft --as-of 2026-12-01 --out out/         # answer pack, answers.csv wi
 qdraft audit --out out/audit --preparer "Your Name" --prepared-on 2026-12-07   # draft workpaper, run record, blank reviewer log
 qdraft audit --drafter chaos                       # prove the audit gate catches injected errors
 qdraft review --run out/audit/run-record.json --log out/audit/reviewer-log.csv   # after a reviewer fills in the log
-pytest -q                                          # 72 tests
+pytest -q                                          # 77 tests
 ```
 
 ### Run the audit with a real model, in one click
