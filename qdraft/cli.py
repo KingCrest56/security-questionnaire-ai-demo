@@ -63,6 +63,9 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--known", default=str(DATA / "audit" / "known_results.csv"))
     a.add_argument("--drafter", choices=["offline", "claude", "chaos"], default="offline")
     a.add_argument("--out", default=None, help="Write the draft workpaper and run record here")
+    a.add_argument("--preparer", default="", help="Name for the workpaper's 'Prepared by' line")
+    a.add_argument("--prepared-on", default=None, type=lambda s: dt.date.fromisoformat(s).isoformat(),
+                   help="Preparation date for the sign-off block, YYYY-MM-DD")
     args = parser.parse_args(argv)
     if args.command == "audit":
         return _audit(args)
@@ -139,7 +142,8 @@ def _audit(args) -> int:
     if args.out:
         out = Path(args.out)
         out.mkdir(parents=True, exist_ok=True)
-        (out / "workpaper.md").write_text(audit_workpaper_markdown(engagement, results, conclusion), encoding="utf-8")
+        (out / "workpaper.md").write_text(audit_workpaper_markdown(engagement, results, conclusion,
+                                                                     args.preparer, args.prepared_on or ""), encoding="utf-8")
         record = runlog.run_record(
             scenario="itgc-user-access-review",
             drafter=drafter,

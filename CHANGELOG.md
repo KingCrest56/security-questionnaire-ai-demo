@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1 (2026-12-07)
+
+- **Sign-off.** `qdraft audit --preparer NAME --prepared-on YYYY-MM-DD` fills in the workpaper's "Prepared by" line. The date must be in ISO format, so it cannot be misread as July 12. The reviewer line stays blank for the person who signs off.
+
 ## 0.2.0 (2026-12-07)
 
 The same gate, applied to audit work, with the evidence a reviewer needs to trust it.
