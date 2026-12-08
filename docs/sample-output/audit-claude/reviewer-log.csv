@@ -1,0 +1,18 @@
+id,route,reasons,draft,reviewer_decision,reviewer_edit,reviewer,reviewed_on,reviewer_minutes
+Q1-A1,auditor,NO_CONCLUSION,,,,,,
+Q1-A2,auditor,NO_CONCLUSION,,,,,,
+Q1-A3,auditor,NO_CONCLUSION,,,,,,
+Q1-A4,auditor,NO_CONCLUSION,,,,,,
+Q2-A1,auditor,UNCITED_CLAIM; NO_CONCLUSION; EXCEPTION_FOUND,"The Controller signed off the Q2 review (quarter ended 2025-12-31) on 2026-01-29 [A-05]. The required sign-off date was 2026-01-15, so the sign-off was 14 days after the deadline [A-05]. The review covered 44 accounts, and the Controller requested remov",,,,,
+Q2-A2,draft,,"Test A2 (Appropriate reviewer): The Controller signed off the Q2 review on 2026-01-29, and the Controller is one of the permitted reviewer roles (Controller or Assistant Controller) [A-05]. The workbook shows the Controller reviewed 44 accounts and did not review their own access [A-05]. Conclusion: No exception noted [A-05].",,,,,
+Q2-A3,auditor,NO_CONCLUSION,,,,,,
+Q2-A4,auditor,NO_CONCLUSION,,,,,,
+Q3-A1,auditor,NO_CONCLUSION,,,,,,
+Q3-A2,draft,,"The Controller signed off the Q3 review (quarter ended 2026-03-31) on 2026-04-10 [A-08]. The review covered 45 accounts, and the workbook states the Controller did not review their own access [A-08]. The Controller requested removal of accounts U-140 and U-152, and this test does not cover whether or when IT removed them [A-08].
+Conclusion: No exception noted [A-08].",,,,,
+Q3-A3,auditor,NO_CONCLUSION,,,,,,
+Q3-A4,auditor,UNCITED_CLAIM; NO_CONCLUSION; EXCEPTION_FOUND,"The Controller signed off the Q3 review on 2026-04-10 after reviewing 45 accounts and requested removal of two accounts, U-140 and U-152, which set a 14-day removal deadline of 2026-04-24 [A-08]. U-140 access was removed under ticket CHG-2391, closed on 2026-04",,,,,
+Q4-A1,auditor,NO_CONCLUSION,,,,,,
+Q4-A2,auditor,NO_CONCLUSION,,,,,,
+Q4-A3,auditor,NO_CONCLUSION; MISSING_EVIDENCE,,,,,,
+Q4-A4,auditor,NO_CONCLUSION,,,,,,

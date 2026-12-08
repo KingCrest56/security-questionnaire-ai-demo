@@ -1,0 +1,274 @@
+{
+  "schema": "qdraft.run-record/1",
+  "generated_at": "2026-12-08T23:02:51+00:00",
+  "qdraft_version": "0.2.2",
+  "scenario": "itgc-user-access-review",
+  "drafter": {
+    "name": "claude:claude-sonnet-5-5",
+    "model": "claude-sonnet-5-5",
+    "prompt_sha": "0a8ddd84673e"
+  },
+  "policy": {
+    "control_id": "ITGC-AC-03",
+    "period": [
+      "2025-07-01",
+      "2026-06-30"
+    ],
+    "review_due_days": 15,
+    "removal_sla_days": 14,
+    "approved_reviewer_roles": [
+      "Controller",
+      "Assistant Controller"
+    ]
+  },
+  "inputs": {
+    "engagement": {
+      "path": "itgc_user_access_review.yaml",
+      "sha": "fc2d54c67d07"
+    },
+    "known_results": {
+      "path": "known_results.csv",
+      "sha": "501b9fe500a8"
+    }
+  },
+  "summary": {
+    "items": 16,
+    "drafted": 2,
+    "missed_exceptions": [],
+    "control_conclusion": "JUDGMENT_CALL: concluding on ITGC-AC-03 is the auditor's call. 2 exception(s) across 4 samples (Q2-A1, Q3-A4); 1 item(s) awaiting evidence (Q4-A3)."
+  },
+  "items": [
+    {
+      "id": "Q1-A1",
+      "route": "auditor",
+      "reasons": [
+        "NO_CONCLUSION: the draft does not state a test conclusion"
+      ],
+      "reperformance": "pass",
+      "basis": "signed off 2025-10-09, due by 2025-10-15",
+      "citations": [],
+      "draft": "",
+      "failure_class": [
+        "model"
+      ]
+    },
+    {
+      "id": "Q1-A2",
+      "route": "auditor",
+      "reasons": [
+        "NO_CONCLUSION: the draft does not state a test conclusion"
+      ],
+      "reperformance": "pass",
+      "basis": "reviewed by the Controller, with no self-review",
+      "citations": [],
+      "draft": "",
+      "failure_class": [
+        "model"
+      ]
+    },
+    {
+      "id": "Q1-A3",
+      "route": "auditor",
+      "reasons": [
+        "NO_CONCLUSION: the draft does not state a test conclusion"
+      ],
+      "reperformance": "pass",
+      "basis": "42 of 42 accounts on the system listing were reviewed",
+      "citations": [],
+      "draft": "",
+      "failure_class": [
+        "model"
+      ]
+    },
+    {
+      "id": "Q1-A4",
+      "route": "auditor",
+      "reasons": [
+        "NO_CONCLUSION: the draft does not state a test conclusion"
+      ],
+      "reperformance": "pass",
+      "basis": "the requested removal was completed within 14 days",
+      "citations": [],
+      "draft": "",
+      "failure_class": [
+        "model"
+      ]
+    },
+    {
+      "id": "Q2-A1",
+      "route": "auditor",
+      "reasons": [
+        "UNCITED_CLAIM: \"The review covered 44 accounts, and the Controller requested remov\"",
+        "NO_CONCLUSION: the draft does not state a test conclusion",
+        "EXCEPTION_FOUND: signed off 2026-01-29, 14 days after the 2026-01-15 due date; the auditor evaluates it"
+      ],
+      "reperformance": "exception",
+      "basis": "signed off 2026-01-29, 14 days after the 2026-01-15 due date",
+      "citations": [
+        "A-05"
+      ],
+      "draft": "The Controller signed off the Q2 review (quarter ended 2025-12-31) on 2026-01-29 [A-05]. The required sign-off date was 2026-01-15, so the sign-off was 14 days after the deadline [A-05]. The review covered 44 accounts, and the Controller requested remov",
+      "failure_class": [
+        "model",
+        "judgment"
+      ]
+    },
+    {
+      "id": "Q2-A2",
+      "route": "draft",
+      "reasons": [],
+      "reperformance": "pass",
+      "basis": "reviewed by the Controller, with no self-review",
+      "citations": [
+        "A-05"
+      ],
+      "draft": "Test A2 (Appropriate reviewer): The Controller signed off the Q2 review on 2026-01-29, and the Controller is one of the permitted reviewer roles (Controller or Assistant Controller) [A-05]. The workbook shows the Controller reviewed 44 accounts and did not review their own access [A-05]. Conclusion: No exception noted [A-05].",
+      "failure_class": []
+    },
+    {
+      "id": "Q2-A3",
+      "route": "auditor",
+      "reasons": [
+        "NO_CONCLUSION: the draft does not state a test conclusion"
+      ],
+      "reperformance": "pass",
+      "basis": "44 of 44 accounts on the system listing were reviewed",
+      "citations": [],
+      "draft": "",
+      "failure_class": [
+        "model"
+      ]
+    },
+    {
+      "id": "Q2-A4",
+      "route": "auditor",
+      "reasons": [
+        "NO_CONCLUSION: the draft does not state a test conclusion"
+      ],
+      "reperformance": "pass",
+      "basis": "the requested removal was completed within 14 days",
+      "citations": [],
+      "draft": "",
+      "failure_class": [
+        "model"
+      ]
+    },
+    {
+      "id": "Q3-A1",
+      "route": "auditor",
+      "reasons": [
+        "NO_CONCLUSION: the draft does not state a test conclusion"
+      ],
+      "reperformance": "pass",
+      "basis": "signed off 2026-04-10, due by 2026-04-15",
+      "citations": [],
+      "draft": "",
+      "failure_class": [
+        "model"
+      ]
+    },
+    {
+      "id": "Q3-A2",
+      "route": "draft",
+      "reasons": [],
+      "reperformance": "pass",
+      "basis": "reviewed by the Controller, with no self-review",
+      "citations": [
+        "A-08"
+      ],
+      "draft": "The Controller signed off the Q3 review (quarter ended 2026-03-31) on 2026-04-10 [A-08]. The review covered 45 accounts, and the workbook states the Controller did not review their own access [A-08]. The Controller requested removal of accounts U-140 and U-152, and this test does not cover whether or when IT removed them [A-08].\nConclusion: No exception noted [A-08].",
+      "failure_class": []
+    },
+    {
+      "id": "Q3-A3",
+      "route": "auditor",
+      "reasons": [
+        "NO_CONCLUSION: the draft does not state a test conclusion"
+      ],
+      "reperformance": "pass",
+      "basis": "45 of 45 accounts on the system listing were reviewed",
+      "citations": [],
+      "draft": "",
+      "failure_class": [
+        "model"
+      ]
+    },
+    {
+      "id": "Q3-A4",
+      "route": "auditor",
+      "reasons": [
+        "UNCITED_CLAIM: \"U-140 access was removed under ticket CHG-2391, closed on 2026-04\"",
+        "NO_CONCLUSION: the draft does not state a test conclusion",
+        "EXCEPTION_FOUND: U-152 removed 34 days after the review (limit 14 days); the auditor evaluates it"
+      ],
+      "reperformance": "exception",
+      "basis": "U-152 removed 34 days after the review (limit 14 days)",
+      "citations": [
+        "A-08"
+      ],
+      "draft": "The Controller signed off the Q3 review on 2026-04-10 after reviewing 45 accounts and requested removal of two accounts, U-140 and U-152, which set a 14-day removal deadline of 2026-04-24 [A-08]. U-140 access was removed under ticket CHG-2391, closed on 2026-04",
+      "failure_class": [
+        "model",
+        "judgment"
+      ]
+    },
+    {
+      "id": "Q4-A1",
+      "route": "auditor",
+      "reasons": [
+        "NO_CONCLUSION: the draft does not state a test conclusion"
+      ],
+      "reperformance": "pass",
+      "basis": "signed off 2026-07-08, due by 2026-07-15",
+      "citations": [],
+      "draft": "",
+      "failure_class": [
+        "model"
+      ]
+    },
+    {
+      "id": "Q4-A2",
+      "route": "auditor",
+      "reasons": [
+        "NO_CONCLUSION: the draft does not state a test conclusion"
+      ],
+      "reperformance": "pass",
+      "basis": "reviewed by the Assistant Controller, with no self-review",
+      "citations": [],
+      "draft": "",
+      "failure_class": [
+        "model"
+      ]
+    },
+    {
+      "id": "Q4-A3",
+      "route": "auditor",
+      "reasons": [
+        "NO_CONCLUSION: the draft does not state a test conclusion",
+        "MISSING_EVIDENCE: A-11 is not system-generated, so the completeness of this information produced by the entity (IPE) cannot be relied on; request the system report with its parameters"
+      ],
+      "reperformance": "insufficient",
+      "basis": "A-11 is not system-generated, so the completeness of this information produced by the entity (IPE) cannot be relied on; request the system report with its parameters",
+      "citations": [],
+      "draft": "",
+      "failure_class": [
+        "model",
+        "process"
+      ]
+    },
+    {
+      "id": "Q4-A4",
+      "route": "auditor",
+      "reasons": [
+        "NO_CONCLUSION: the draft does not state a test conclusion"
+      ],
+      "reperformance": "pass",
+      "basis": "no removals were requested",
+      "citations": [],
+      "draft": "",
+      "failure_class": [
+        "model"
+      ]
+    }
+  ]
+}
