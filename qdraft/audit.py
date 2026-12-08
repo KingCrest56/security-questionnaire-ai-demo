@@ -54,6 +54,7 @@ class Engagement:
     review_due_days: int
     removal_sla_days: int
     approved_reviewer_roles: tuple[str, ...]
+    own_access_reviewer_roles: tuple[str, ...] = ()  # who may review the reviewer's own account
 
 
 @dataclass(frozen=True)
@@ -119,6 +120,7 @@ def load_engagement(path: str | Path) -> tuple[Engagement, list[Sample], list[Au
         period_start=_date(e["period_start"]), period_end=_date(e["period_end"]),
         review_due_days=int(e["review_due_days"]), removal_sla_days=int(e["removal_sla_days"]),
         approved_reviewer_roles=tuple(e["approved_reviewer_roles"]),
+        own_access_reviewer_roles=tuple(e.get("own_access_reviewer_roles", ())),
     )
     samples = [Sample(s["id"], _date(s["quarter_end"])) for s in raw["samples"]]
     evidence = [
@@ -176,6 +178,9 @@ def reperform_reviewer(sample: Sample, ev: list[AuditEvidence], eng: Engagement)
                        (signoff.id,))
     if other == role:
         return Finding("exception", f"the {role} reviewed their own access", (signoff.id,))
+    if eng.own_access_reviewer_roles and other not in eng.own_access_reviewer_roles:
+        return Finding("exception", f"the {role}'s own access was reviewed by the {other}, which the control "
+                                    "does not authorize", (signoff.id,))
     return Finding("pass", f"reviewed by the {role}, with the {role}'s own access reviewed by the {other}",
                    (signoff.id,))
 
@@ -235,8 +240,10 @@ ATTRIBUTES = (
               lambda s, e: f"The review must be signed off by {_due(s, e)}, {e.review_due_days} days after the "
                            f"quarter ended on {s.quarter_end}.", reperform_timely),
     Attribute("A2", "Appropriate reviewer", ("review_signoff",),
-              lambda s, e: f"The reviewer must be one of: {', '.join(e.approved_reviewer_roles)}, must not review "
-                           "their own access, and someone else must review it.", reperform_reviewer),
+              lambda s, e: f"The reviewer must be one of: {', '.join(e.approved_reviewer_roles)}, and must not review "
+                           f"their own access. The reviewer's own account must be reviewed by: "
+                           f"{', '.join(e.own_access_reviewer_roles) or 'someone other than the reviewer'}.",
+              reperform_reviewer),
     Attribute("A3", "Complete, system-generated population", ("user_listing", "review_signoff"),
               lambda s, e: "Every account on a system-generated user listing, produced between quarter end and the "
                            "review, must have been reviewed.", reperform_population),
@@ -251,7 +258,8 @@ def attribute_tests(eng: Engagement) -> list[tuple[str, str, str]]:
     return [
         ("A1", "Review completed on time", f"Signed off within {eng.review_due_days} days of quarter end."),
         ("A2", "Appropriate reviewer", f"Performed by the {' or '.join(eng.approved_reviewer_roles)}, with no "
-                                       "self-review."),
+                                       f"self-review; the reviewer's own account reviewed by the "
+                                       f"{' or '.join(eng.own_access_reviewer_roles) or 'another person'}."),
         ("A3", "Complete, system-generated population", "Every account on a system-generated listing, produced "
                                                         "between quarter end and the review, was reviewed."),
         ("A4", "Flagged access removed on time", f"Each account flagged for removal was removed within "

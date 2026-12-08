@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.5 (2026-12-08)
+
+Findings from the third real-model run (`claude-sonnet-5-5`: 5 of 16 drafted, no missed exceptions, 8 clear items sent to the auditor). The full story is in [docs/real-model-runs.md](docs/real-model-runs.md).
+
+- **The control now names who reviews the reviewer.** After 0.2.4 the workbooks said the CFO reviewed the reviewer's own account, but the control description listed only the Controller and Assistant Controller. Read literally, the CFO was unauthorized, and the model called an exception in all four quarters. The control and the engagement policy (`own_access_reviewer_roles`) now name the CFO, each workbook records the CFO's decision, and the reviewer test treats any other reviewer of the reviewer's account as an exception.
+- **The model's own slips stay counted.** Four drafts left a short sentence uncited. The prompt is unchanged, so runs stay comparable.
+
 ## 0.2.4 (2026-12-08)
 
 Two findings from the second real-model run (`claude-sonnet-5-5`: 8 of 16 drafted, no missed exceptions, 5 clear items sent to the auditor):

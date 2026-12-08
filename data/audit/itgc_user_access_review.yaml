@@ -15,13 +15,14 @@ engagement:
   control_id: ITGC-AC-03
   control: >-
     Each quarter, the Controller or Assistant Controller reviews every user account with access
-    to GL-Prod against a system-generated user listing, and IT removes any access the reviewer
-    flags within 14 calendar days of the review.
+    to GL-Prod against a system-generated user listing. The CFO reviews the reviewer's own
+    account. IT removes any access flagged in the review within 14 calendar days of the review.
   period_start: 2025-07-01
   period_end: 2026-06-30
   review_due_days: 15
   removal_sla_days: 14
   approved_reviewer_roles: [Controller, Assistant Controller]
+  own_access_reviewer_roles: [CFO]   # who may review the reviewer's own account
 
 samples:
   - {id: Q1, quarter_end: 2025-09-30}
@@ -48,8 +49,8 @@ evidence:
     facts: {reviewer_role: Controller, self_review: false, own_access_reviewed_by: CFO, users_reviewed: 42, removals_requested: [U-118]}
     text: >-
       The Controller signed off the Q1 review on 2025-10-09. The signed workbook covers 42 accounts:
-      the Controller reviewed 41, and the CFO reviewed the Controller's own account. The Controller
-      requested removal of account U-118.
+      the Controller reviewed 41, and the CFO reviewed the Controller's own account and
+      requested no change. The Controller requested removal of account U-118.
   - id: A-03
     sample: Q1
     type: removal_ticket
@@ -76,8 +77,8 @@ evidence:
     facts: {reviewer_role: Controller, self_review: false, own_access_reviewed_by: CFO, users_reviewed: 44, removals_requested: [U-131]}
     text: >-
       The Controller signed off the Q2 review on 2026-01-29. The signed workbook covers 44 accounts:
-      the Controller reviewed 43, and the CFO reviewed the Controller's own account. The Controller
-      requested removal of account U-131.
+      the Controller reviewed 43, and the CFO reviewed the Controller's own account and
+      requested no change. The Controller requested removal of account U-131.
   - id: A-06
     sample: Q2
     type: removal_ticket
@@ -104,8 +105,8 @@ evidence:
     facts: {reviewer_role: Controller, self_review: false, own_access_reviewed_by: CFO, users_reviewed: 45, removals_requested: [U-140, U-152]}
     text: >-
       The Controller signed off the Q3 review on 2026-04-10. The signed workbook covers 45 accounts:
-      the Controller reviewed 44, and the CFO reviewed the Controller's own account. The Controller
-      requested removal of accounts U-140 and U-152.
+      the Controller reviewed 44, and the CFO reviewed the Controller's own account and
+      requested no change. The Controller requested removal of accounts U-140 and U-152.
   - id: A-09
     sample: Q3
     type: removal_ticket
@@ -139,5 +140,5 @@ evidence:
     facts: {reviewer_role: Assistant Controller, self_review: false, own_access_reviewed_by: CFO, users_reviewed: 46, removals_requested: []}
     text: >-
       The Assistant Controller signed off the Q4 review on 2026-07-08. The signed workbook covers 46 accounts:
-      the Assistant Controller reviewed 45, and the CFO reviewed the Assistant Controller's own account. The Assistant Controller
-      requested no removals.
+      the Assistant Controller reviewed 45, and the CFO reviewed the Assistant Controller's own account and
+      requested no change. The Assistant Controller requested no removals.
