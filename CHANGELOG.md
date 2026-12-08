@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.2.3 (2026-12-08)
+
+- **Room for the model to think.** The first real-model run (`claude-sonnet-5-5`) used a 400-token output limit. Current Claude models think before answering, and thinking counts toward that limit: 14 of 16 drafts came back empty or cut off mid-sentence. The gate let nothing unsafe through (no missed exceptions, both exceptions flagged, the evidence gap held), but 11 clear items went to the auditor for nothing. Model drafters now default to 4,096 tokens (`QDRAFT_MAX_TOKENS`, also a workflow input), skip thinking blocks, and record the API's stop reason and the limit in the run record.
+- **`TRUNCATED_DRAFT` (model).** A draft cut off by the output limit is flagged as a configuration problem. In the questionnaire scenario an empty, cut-off draft was previously reported as `NO_EVIDENCE`, a process problem: exactly the model-versus-process mix-up the taxonomy exists to prevent.
+
 ## 0.2.2 (2026-12-08)
 
 - **Reviewer log.** `qdraft audit --out` writes a blank `reviewer-log.csv`, and `answers.csv` gains a `reviewer_minutes` column. After review, `qdraft review` checks the log, adds each decision (accept, edit or reject) to the run record, and reports reviewer minutes, edits, rejections, days to sign-off, and every draft the reviewer had to change after it passed the gate. The gate measures safety; this measures whether the tool saves time. No reviewer times are estimated or invented: the published logs are blank.

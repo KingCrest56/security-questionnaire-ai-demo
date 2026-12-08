@@ -84,13 +84,27 @@ class OfflineDrafter:
         return Draft(text=text, drafter=self.name, citations=citations_in(text))
 
 
+# Current Claude models think before answering, and thinking counts toward max_tokens.
+# A small limit cuts the answer off, so leave room for both.
+DEFAULT_MAX_TOKENS = 4096
+
+
+def default_max_tokens() -> int:
+    return int(os.getenv("QDRAFT_MAX_TOKENS", DEFAULT_MAX_TOKENS))
+
+
+def response_text(response) -> str:
+    """The answer text only; thinking blocks are skipped."""
+    return "".join(getattr(b, "text", "") for b in response.content if getattr(b, "type", "text") == "text").strip()
+
+
 class ClaudeDrafter:
     """Compose an answer with Claude, constrained to the retrieved evidence."""
 
-    def __init__(self, model: str | None = None, company: str = "AcmeHR", client=None, max_tokens: int = 400):
+    def __init__(self, model: str | None = None, company: str = "AcmeHR", client=None, max_tokens: int | None = None):
         self.model = model or os.getenv("QDRAFT_MODEL", "claude-sonnet-5-5")
         self.company = company
-        self.max_tokens = max_tokens
+        self.max_tokens = max_tokens or default_max_tokens()
         self._client = client
         self.name = f"claude:{self.model}"
         self.system_prompt = SYSTEM_PROMPT.format(company=company)  # fingerprinted in the run record
@@ -121,10 +135,11 @@ class ClaudeDrafter:
             system=self.system_prompt,
             messages=[{"role": "user", "content": self.build_user_message(question, hits)}],
         )
-        text = "".join(getattr(block, "text", "") for block in response.content).strip()
-        if text == "INSUFFICIENT_EVIDENCE":
+        text = response_text(response)
+        stop = getattr(response, "stop_reason", None)
+        if text == "INSUFFICIENT_EVIDENCE" and stop != "max_tokens":
             return Draft(text="", drafter=self.name, insufficient=True)
-        return Draft(text=text, drafter=self.name, citations=citations_in(text))
+        return Draft(text=text, drafter=self.name, citations=citations_in(text), stop_reason=stop)
 
 
 class ChaosDrafter:

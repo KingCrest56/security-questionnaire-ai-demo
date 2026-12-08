@@ -13,7 +13,7 @@ from __future__ import annotations
 import os
 
 from .audit import CITATION, PHRASE_FOR, Attribute, AuditDraft, AuditEvidence, Engagement, Sample
-from .draft import cite_sentences
+from .draft import cite_sentences, default_max_tokens, response_text
 
 AUDIT_SYSTEM_PROMPT = """You draft one test result for an audit workpaper.
 Rules:
@@ -48,9 +48,9 @@ class AuditOfflineDrafter:
 class AuditClaudeDrafter:
     """Write the test result with Claude, constrained to the evidence for this sample."""
 
-    def __init__(self, model: str | None = None, client=None, max_tokens: int = 400):
+    def __init__(self, model: str | None = None, client=None, max_tokens: int | None = None):
         self.model = model or os.getenv("QDRAFT_MODEL", "claude-sonnet-5-5")
-        self.max_tokens = max_tokens
+        self.max_tokens = max_tokens or default_max_tokens()
         self._client = client
         self.name = f"claude:{self.model}"
         self.system_prompt = AUDIT_SYSTEM_PROMPT
@@ -82,8 +82,9 @@ class AuditClaudeDrafter:
             system=self.system_prompt,
             messages=[{"role": "user", "content": self.build_user_message(engagement, sample, attribute, evidence)}],
         )
-        text = "".join(getattr(block, "text", "") for block in response.content).strip()
-        return AuditDraft(text=text, drafter=self.name, citations=citations_in(text))
+        text = response_text(response)
+        return AuditDraft(text=text, drafter=self.name, citations=citations_in(text),
+                          stop_reason=getattr(response, "stop_reason", None))
 
 
 class AuditChaosDrafter:

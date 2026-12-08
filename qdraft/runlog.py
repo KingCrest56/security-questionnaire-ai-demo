@@ -34,6 +34,8 @@ def drafter_info(drafter) -> dict:
     """Name, model and prompt fingerprint of whichever drafter ran."""
     inner = getattr(drafter, "inner", None)
     info = {"name": drafter.name, "model": getattr(drafter, "model", None)}
+    if getattr(drafter, "max_tokens", None):
+        info["max_tokens"] = drafter.max_tokens
     prompt = getattr(drafter, "system_prompt", None)
     info["prompt_sha"] = digest(prompt) if prompt else "none (deterministic drafter)"
     if inner is not None:
