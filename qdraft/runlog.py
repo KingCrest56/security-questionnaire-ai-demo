@@ -59,6 +59,13 @@ def run_record(*, scenario: str, drafter, policy: dict, inputs: dict[str, str | 
     }
 
 
+def read(path: str | Path) -> dict:
+    record = json.loads(Path(path).read_text(encoding="utf-8"))
+    if record.get("schema") != SCHEMA:
+        raise SystemExit(f"{path} is not a qdraft run record ({SCHEMA})")
+    return record
+
+
 def write(record: dict, path: str | Path) -> Path:
     path = Path(path)
     path.write_text(json.dumps(record, indent=2, default=str) + "\n", encoding="utf-8")

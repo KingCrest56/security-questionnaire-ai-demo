@@ -19,7 +19,7 @@ GAP_GUIDANCE = {
     "OVERCLAIM": "Draft used absolute language the evidence does not support. Answer manually.",
 }
 
-REVIEW_COLUMNS = ["reviewer_decision", "reviewer_edit", "reviewer", "reviewed_on"]
+REVIEW_COLUMNS = ["reviewer_decision", "reviewer_edit", "reviewer", "reviewed_on", "reviewer_minutes"]
 
 
 def _labelled(reason: str) -> str:
@@ -59,7 +59,8 @@ def answers_markdown(results: list[Result], title: str = "Questionnaire answer p
 def answers_csv(results: list[Result], path: str | Path) -> None:
     with open(path, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
-        # The reviewer columns are left blank for the person who signs off: accept, edit or reject.
+        # The reviewer columns are left blank for the person who signs off: accept, edit or reject,
+        # with the minutes it took. `qdraft review` reads them back.
         w.writerow(["id", "question", "route", "draft", "citations", "reasons", "failure_class", *REVIEW_COLUMNS])
         for r in results:
             w.writerow([
