@@ -1,6 +1,9 @@
 import dataclasses
 import datetime as dt
 import json
+import re
+import sys
+import types
 from pathlib import Path
 
 import pytest
@@ -176,3 +179,37 @@ def test_sign_off_names_the_preparer_with_an_unambiguous_date(tmp_path):
 def test_prepared_on_must_be_an_iso_date():
     with pytest.raises(SystemExit):
         main(["audit", "--prepared-on", "07/12/2026"])
+
+
+def test_cli_real_model_run_works_end_to_end_without_calling_the_api(tmp_path, monkeypatch):
+    """The path the 'Real model run' workflow takes, with the Anthropic client replaced by a stub."""
+    calls = []
+
+    class StubAnthropic:
+        def __init__(self, *args, **kwargs):
+            outer = self
+
+            class Messages:
+                def create(self, **kwargs):
+                    calls.append(kwargs)
+                    first = re.search(r"\[(A-\d+)\]", kwargs["messages"][0]["content"]).group(1)
+                    reply = f"The evidence for this test is in [{first}]. Conclusion: No exception noted [{first}]."
+                    return type("R", (), {"content": [type("B", (), {"text": reply})()]})()
+
+            self.messages = Messages()
+
+    # Stand in for the SDK module itself, so this runs in CI without the [llm] extra or a key.
+    monkeypatch.setitem(sys.modules, "anthropic", types.SimpleNamespace(Anthropic=StubAnthropic))
+    monkeypatch.setenv("QDRAFT_MODEL", "claude-test-model")
+    code = main(["audit", "--drafter", "claude", "--out", str(tmp_path), "--preparer", "Frank Akah",
+                 "--prepared-on", "2026-12-09"])
+    record = json.loads((tmp_path / "run-record.json").read_text())
+    assert len(calls) == 16 and all(c["model"] == "claude-test-model" for c in calls)
+    assert record["drafter"]["model"] == "claude-test-model" and record["drafter"]["prompt_sha"] != "none (deterministic drafter)"
+    # A model that clears everything still cannot clear an exception or the evidence gap.
+    assert code == 0 and record["summary"]["missed_exceptions"] == []
+    routed = {i["id"] for i in record["items"] if i["route"] == "auditor"}
+    assert {"Q2-A1", "Q3-A4", "Q4-A3"} <= routed
+    assert (tmp_path / "reviewer-log.csv").exists()
+    assert "| Prepared by | Frank Akah (drafted with qdraft, claude:claude-test-model) | 2026-12-09 |" in \
+        (tmp_path / "workpaper.md").read_text()

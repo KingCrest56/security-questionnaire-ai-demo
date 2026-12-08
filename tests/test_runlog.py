@@ -33,7 +33,7 @@ def test_wrapped_drafter_is_recorded():
 def test_reviewer_columns_are_left_for_the_person_who_signs_off(tmp_path):
     main(["draft", "--as-of", "2026-12-01", "--out", str(tmp_path)])
     header = (tmp_path / "answers.csv").read_text().splitlines()[0]
-    assert header.endswith("failure_class,reviewer_decision,reviewer_edit,reviewer,reviewed_on")
+    assert header.endswith("failure_class,reviewer_decision,reviewer_edit,reviewer,reviewed_on,reviewer_minutes")
 
 
 def test_generated_at_can_be_fixed_for_repeatable_output(tmp_path):

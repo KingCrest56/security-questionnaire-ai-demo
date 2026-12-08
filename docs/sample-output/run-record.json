@@ -1,7 +1,7 @@
 {
   "schema": "qdraft.run-record/1",
-  "generated_at": "2026-12-07T21:37:00+00:00",
-  "qdraft_version": "0.2.0",
+  "generated_at": "2026-12-08T22:48:46+00:00",
+  "qdraft_version": "0.2.2",
   "scenario": "security-questionnaire",
   "drafter": {
     "name": "offline-extractive",

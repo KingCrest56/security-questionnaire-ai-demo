@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.2.2 (2026-12-08)
+
+- **Reviewer log.** `qdraft audit --out` writes a blank `reviewer-log.csv`, and `answers.csv` gains a `reviewer_minutes` column. After review, `qdraft review` checks the log, adds each decision (accept, edit or reject) to the run record, and reports reviewer minutes, edits, rejections, days to sign-off, and every draft the reviewer had to change after it passed the gate. The gate measures safety; this measures whether the tool saves time. No reviewer times are estimated or invented: the published logs are blank.
+- **Real model run in one click.** A manually triggered workflow drafts the audit test results with Claude, runs the same gate and evaluation, and pushes the results to a branch for review. It needs a repository secret named `ANTHROPIC_API_KEY`. The same path is tested in CI with a stub client.
+- **Reproducible samples.** `scripts/regenerate-samples.sh` rebuilds every published sample, and tests fail if the published run records, workpaper or answer pack differ from what the current code produces.
+
 ## 0.2.1 (2026-12-07)
 
 - **Sign-off.** `qdraft audit --preparer NAME --prepared-on YYYY-MM-DD` fills in the workpaper's "Prepared by" line. The date must be in ISO format, so it cannot be misread as July 12. The reviewer line stays blank for the person who signs off.

@@ -1,0 +1,95 @@
+name: Real model run
+
+# Drafts the audit test results with a real Claude model instead of the offline drafter,
+# then pushes the results to a new branch for review. Nothing reaches main until you merge.
+#
+# One-time setup: Settings > Secrets and variables > Actions > New repository secret,
+# named ANTHROPIC_API_KEY. Then: Actions > Real model run > Run workflow.
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: Claude model that drafts the test results
+        required: true
+        default: claude-sonnet-5-5
+      preparer:
+        description: Name for the workpaper's "Prepared by" line
+        required: true
+        default: Frank Akah
+
+permissions:
+  contents: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    env:
+      OUT: docs/sample-output/audit-claude
+      QDRAFT_MODEL: ${{ inputs.model }}
+      PREPARER: ${{ inputs.preparer }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check the inputs and the API key
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          if [ -z "$ANTHROPIC_API_KEY" ]; then
+            echo "::error::Add a repository secret named ANTHROPIC_API_KEY first (Settings > Secrets and variables > Actions)."
+            exit 1
+          fi
+          if ! printf '%s' "$QDRAFT_MODEL" | grep -Eq '^[a-z0-9][a-z0-9.-]*$'; then
+            echo "::error::Model names use lowercase letters, digits, dots and hyphens, e.g. claude-sonnet-5-5."
+            exit 1
+          fi
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install qdraft with the LLM extra
+        run: pip install -e ".[llm]"
+
+      - name: Draft the audit test results with the model
+        id: draft
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          mkdir -p "$OUT"
+          set +e
+          qdraft audit --drafter claude --out "$OUT" --preparer "$PREPARER" --prepared-on "$(TZ=America/Toronto date +%F)" > stdout.txt
+          code=$?
+          set -e
+          sed '/^Wrote /d' stdout.txt > "$OUT/scorecard.md"
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          {
+            echo "## Real model run: \`$QDRAFT_MODEL\`"
+            echo
+            cat "$OUT/scorecard.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Push the results to a branch for review
+        if: ${{ hashFiles('docs/sample-output/audit-claude/workpaper.md') != '' }}
+        run: |
+          branch="real-model-run-${GITHUB_RUN_NUMBER}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$branch"
+          git add "$OUT"
+          git commit -m "Real model run: qdraft audit drafted with $QDRAFT_MODEL"
+          git push origin "$branch"
+          {
+            echo
+            echo "**Next:** [open a pull request](https://github.com/$GITHUB_REPOSITORY/compare/main...$branch?expand=1), read the workpaper and scorecard, and merge only if you want them published."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Fail if the run stopped or the gate let something through
+        if: ${{ steps.draft.outputs.code != '0' }}
+        run: |
+          if [ -f "$OUT/workpaper.md" ]; then
+            echo "::error::The gate let a missed exception or unsupported conclusion through. The results are on the branch so you can see which item."
+          else
+            echo "::error::The run stopped before writing results. Read the 'Draft the audit test results' step, e.g. for an invalid API key or model name."
+          fi
+          exit 1

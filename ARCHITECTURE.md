@@ -70,7 +70,7 @@ The API key comes from the environment. The README asks you to use an account wh
 | Whether an audit exception is a deficiency, and how severe | The auditor | `EXCEPTION_FOUND`; a draft that tries is flagged `JUDGMENT_OVERREACH` |
 | What to request when the client's evidence cannot be relied on | The auditor | `MISSING_EVIDENCE` |
 | The overall conclusion on the control | The auditor | Always routed as `JUDGMENT_CALL` |
-| Accepting, editing or rejecting a draft that passed the gate | The reviewer | Reviewer columns in `answers.csv`; drafted section of the workpaper |
+| Accepting, editing or rejecting a draft that passed the gate | The reviewer | Reviewer columns in `answers.csv` or `reviewer-log.csv`, read back by `qdraft review` |
 
 ## What every run records
 
@@ -83,17 +83,20 @@ The API key comes from the environment. The README asks you to use an account wh
 
 That is enough to reproduce a run, compare two runs after a model or prompt change, and answer "why did this go into the file?" months later. See the [sample run record](docs/sample-output/audit/run-record.json).
 
+After review, `qdraft review` adds what the reviewer did to the same record: each item's decision (accept, edit or reject), what changed, who, when and how many minutes, plus a summary of reviewer workload and every draft that needed changing after it passed the gate. The gate measures safety; the reviewer log measures whether the tool saves time.
+
 ## How it is tested
 
 - **Unit tests** for each check, each re-performance rule and the run record.
 - **Known-answer evaluation.** Questionnaire: unsafe auto-answers must be zero. Audit: missed exceptions and conclusions without reliable evidence must be zero.
 - **Chaos evaluation.** Faults are injected on purpose, and each must be caught by the check designed for it, not by luck.
-- **CI** runs all of it on every push and fails the build on any unsafe answer or missed exception.
+- **CI** runs all of it on every push and fails the build on any unsafe answer or missed exception. The real-model path is tested with a stub client, so CI needs no API key.
+- **Real-model runs** are triggered by hand ([workflow](.github/workflows/real-model-run.yml)) and land on a branch for review, so a model's output is read before it is published.
 
 ## Production path (proposed, not built here)
 
 - **Extraction with its own checks.** In the audit scenario the structured facts are given. In practice they would be extracted from PDFs and spreadsheets, and that step needs its own known-answer set before the gate can rely on it.
 - **Retrieval at scale.** Embeddings instead of BM25 for unusual phrasing. The gate and evaluation stay the same.
-- **A reviewer step inside the engagement.** A draft enters the file only after a person accepts, edits or rejects it, and that decision is captured.
+- **A reviewer step inside the engagement.** A draft enters the file only after a person accepts, edits or rejects it, and that decision is captured. The reviewer log here is the file-based version of that step.
 - **Learning from reviewers.** Accepted answers become new approved statements. Edits and rejections become new known-answer cases.
 - **Drift checks.** Re-run the evaluations whenever the model, the prompt fingerprint or the evidence changes, and compare run records.

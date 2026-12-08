@@ -63,5 +63,5 @@ Determine whether ITGC-AC-03 operated effectively throughout the period.
 
 | Role | Name | Date |
 |---|---|---|
-| Prepared by | Frank Akah (drafted with qdraft, audit-offline) | 2026-12-07 |
+| Prepared by | Frank Akah (drafted with qdraft, audit-offline) | 2026-12-08 |
 | Reviewed by | | |

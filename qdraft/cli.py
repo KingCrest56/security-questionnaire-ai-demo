@@ -6,6 +6,8 @@
     qdraft draft  --drafter claude                        # needs ANTHROPIC_API_KEY and the [llm] extra
     qdraft audit  --out out/audit                         # same gate, an ITGC user access review test
     qdraft audit  --drafter chaos                         # prove the audit gate catches bad drafts
+    qdraft audit  --drafter claude --out out/audit-claude # a real model; needs ANTHROPIC_API_KEY
+    qdraft review --run out/audit/run-record.json --log out/audit/reviewer-log.csv
 """
 
 from __future__ import annotations
@@ -24,6 +26,7 @@ from .report import (answers_csv, answers_markdown, audit_scorecard_markdown, au
                      scorecard_markdown)
 from .retrieve import EvidenceIndex
 from . import audit as audit_mod
+from . import review as review_mod
 from . import runlog
 from .audit_draft import EXPECTED_CHECK, AuditChaosDrafter, AuditClaudeDrafter, AuditOfflineDrafter
 
@@ -66,9 +69,15 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--preparer", default="", help="Name for the workpaper's 'Prepared by' line")
     a.add_argument("--prepared-on", default=None, type=lambda s: dt.date.fromisoformat(s).isoformat(),
                    help="Preparation date for the sign-off block, YYYY-MM-DD")
+    r = sub.add_parser("review", help="Add a completed reviewer log to a run record and report reviewer workload")
+    r.add_argument("--run", required=True, help="run-record.json from a draft or audit run")
+    r.add_argument("--log", required=True, help="reviewer-log.csv (audit) or answers.csv (questionnaire)")
+    r.add_argument("--out", default=None, help="Where to write the updated run record (default: update --run)")
     args = parser.parse_args(argv)
     if args.command == "audit":
         return _audit(args)
+    if args.command == "review":
+        return _review(args)
 
     index = EvidenceIndex(load_evidence(args.evidence))
     questions = load_questions(args.questionnaire)
@@ -158,8 +167,23 @@ def _audit(args) -> int:
                    for r in results],
         )
         runlog.write(record, out / "run-record.json")
-        print(f"Wrote {out / 'workpaper.md'} and {out / 'run-record.json'}")
+        review_mod.write_template(record, out / "reviewer-log.csv")
+        print(f"Wrote {out / 'workpaper.md'}, {out / 'run-record.json'} and {out / 'reviewer-log.csv'}")
     return 0 if ok else 1
+
+
+def _review(args) -> int:
+    record = runlog.read(args.run)
+    try:
+        entries = review_mod.load_log(args.log, record)
+    except review_mod.ReviewLogError as exc:
+        print(exc, file=sys.stderr)
+        return 2
+    updated = review_mod.apply(record, entries)
+    target = runlog.write(updated, args.out or args.run)
+    print(review_mod.summary_markdown(updated["review_summary"]))
+    print(f"Wrote {target}")
+    return 0
 
 
 if __name__ == "__main__":
