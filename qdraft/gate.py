@@ -10,7 +10,7 @@ import datetime as dt
 import re
 from dataclasses import dataclass, field
 
-from .draft import CITATION, SENTENCE_SPLIT
+from .draft import CITATION, claim_sentences
 from .models import Draft
 from .retrieve import Hit
 
@@ -59,8 +59,8 @@ def check(question: str, hits: list[Hit], draft: Draft, policy: GatePolicy) -> l
     if unknown:
         reasons.append(f"UNKNOWN_CITATION: cites {', '.join(unknown)}, which was not in the retrieved evidence")
 
-    for sentence in SENTENCE_SPLIT.split(draft.text.strip()):
-        if sentence and not CITATION.search(sentence):
+    for sentence in claim_sentences(draft.text):
+        if not CITATION.search(sentence):
             reasons.append(f'UNCITED_CLAIM: "{sentence[:80]}"')
 
     cited_evidence = [supported[c] for c in cited if c in supported]

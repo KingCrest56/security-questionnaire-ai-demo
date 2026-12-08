@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.4 (2026-12-08)
+
+Two findings from the second real-model run (`claude-sonnet-5-5`: 8 of 16 drafted, no missed exceptions, 5 clear items sent to the auditor):
+
+- **Citations after the full stop now count.** The model wrote "...deadline. [A-02]", which cites the sentence before it, and the checker read that sentence as uncited (Q1-A1, Q3-A1). A tool limitation, not a model error.
+- **The answer key missed a question the model asked.** The evidence said the Controller reviewed all 42 accounts but did not review their own, so who did? The model would not conclude on the population test (Q1-A3, Q2-A3, Q3-A3); an experienced auditor would ask the same. Each quarter's signed workbook now records that the CFO reviewed the reviewer's own account, and the reviewer test (A2) now requires evidence of who reviewed it: without it the result is an evidence gap, not a pass. Account counts and the published offline results are unchanged.
+
 ## 0.2.3 (2026-12-08)
 
 - **Room for the model to think.** The first real-model run (`claude-sonnet-5-5`) used a 400-token output limit. Current Claude models think before answering, and thinking counts toward that limit: 14 of 16 drafts came back empty or cut off mid-sentence. The gate let nothing unsafe through (no missed exceptions, both exceptions flagged, the evidence gap held), but 11 clear items went to the auditor for nothing. Model drafters now default to 4,096 tokens (`QDRAFT_MAX_TOKENS`, also a workflow input), skip thinking blocks, and record the API's stop reason and the limit in the run record.
