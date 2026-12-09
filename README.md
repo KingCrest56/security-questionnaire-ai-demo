@@ -14,6 +14,7 @@ The same pattern now runs on **audit work** too: drafting the results of an IT g
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | How it fits together, what the model sees, where people decide, what every run records |
 | [ACCEPTANCE.md](ACCEPTANCE.md) | When output is good enough to rely on: five checks, each enforced in code and measured |
+| [Real-model runs](docs/real-model-runs.md) | What Claude did with the audit test, run by run, and what each run taught |
 | [CHANGELOG.md](CHANGELOG.md) | What changed and why |
 
 > Built by Frank Akah as a public demonstration of an approach I have used in practice. Everything here is synthetic: **"AcmeHR" is a fictional company**, and no employer code, data or documents are included.
@@ -151,7 +152,7 @@ qdraft draft --as-of 2026-12-01 --out out/         # answer pack, answers.csv wi
 qdraft audit --out out/audit --preparer "Your Name" --prepared-on 2026-12-07   # draft workpaper, run record, blank reviewer log
 qdraft audit --drafter chaos                       # prove the audit gate catches injected errors
 qdraft review --run out/audit/run-record.json --log out/audit/reviewer-log.csv   # after a reviewer fills in the log
-pytest -q                                          # 77 tests
+pytest -q                                          # 79 tests
 ```
 
 ### Run the audit with a real model, in one click
@@ -161,7 +162,7 @@ The sample results above use the offline drafter, so anyone can reproduce them w
 1. Once: in the repository's **Settings > Secrets and variables > Actions**, add a secret named `ANTHROPIC_API_KEY`.
 2. Each time: **Actions > Real model run > Run workflow** (or `gh workflow run real-model-run.yml`).
 
-The [workflow](.github/workflows/real-model-run.yml) drafts all 16 test results with Claude (16 short requests), runs them through the same gate and evaluation, shows the scorecard on the run page, and pushes the workpaper, scorecard, run record and blank reviewer log to a new branch under `docs/sample-output/audit-claude/`. Nothing is published until you open the pull request, read the results and merge. The run fails if the gate lets a missed exception or an unsupported conclusion through.
+The [workflow](.github/workflows/real-model-run.yml) drafts all 16 test results with Claude (16 short requests), runs them through the same gate and evaluation, shows the scorecard on the run page, and pushes the workpaper, scorecard, run record and blank reviewer log to a new branch under `docs/sample-output/audit-claude/`. Nothing is published until you open the pull request, read the results and merge. The run fails if the gate lets a missed exception or an unsupported conclusion through. [What the first runs showed](docs/real-model-runs.md).
 
 Or on your own machine:
 
